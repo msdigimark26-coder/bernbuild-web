@@ -1,0 +1,18 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/apple-icon.png/route": "/apple-icon.png",
+  "/calculators/page": "/calculators",
+  "/contact/page": "/contact",
+  "/content-rights/page": "/content-rights",
+  "/features/page": "/features",
+  "/icon.png/route": "/icon.png",
+  "/opengraph-image/route": "/opengraph-image",
+  "/page": "/",
+  "/pricing/page": "/pricing",
+  "/privacy/page": "/privacy",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/terms/page": "/terms"
+}
