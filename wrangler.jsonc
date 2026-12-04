@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The name must match the Worker name in the Cloudflare dashboard.
+  "name": "bernbuild",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "bernbuild"
+    }
+  ],
+  // Resizes next/image pictures. Remove this and set images.unoptimized in next.config.ts to avoid it.
+  "images": {
+    "binding": "IMAGES"
+  }
+}

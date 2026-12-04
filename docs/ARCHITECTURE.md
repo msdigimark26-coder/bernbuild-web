@@ -1,0 +1,91 @@
+# Architecture
+
+## Product requirements
+
+Job of the site: get the right person interested, show value, build trust, get them to download the app.
+
+In scope: home, features (including WalkPlan), calculator catalogue, pricing, about, contact, privacy, terms, FAQ, download calls to action, calculator search and categories, SEO, analytics hook.
+
+Out of scope for now: database, authentication, dashboards, payments, web calculator engine, blog, documentation, community, customer portal.
+
+## Pages
+
+`/` `/features` `/calculators` `/pricing` `/about` `/contact` `/privacy` `/terms`. The contact form posts directly from the browser to Formspree. It appears in the footer of every page (`components/layout/FooterContact.tsx`) and on the dedicated `/contact` page, where the footer copy is hidden.
+
+WalkPlan is covered on `/features#walkplan`; `/walkplan` redirects there.
+
+Desktop navigation: Home, Features, Pricing, About, Download App. The mobile menu adds Calculators. Contact and legal pages are in the footer.
+
+## Structure
+
+```
+app/          routes, metadata, sitemap, robots, social image
+components/   layout/ home/ calculators/ shared/ ui/
+data/         content: calculators, features, faq, pricing, walkplan, navigation
+lib/          constants, metadata, contact validation, utils
+types/        calculator, feature, navigation
+public/       logo/ screenshots/
+```
+
+Flow: **pages → components → data → utilities**.
+
+## Data models
+
+`types/calculator.ts` (`id`, `name`, `category`, `description`, `covers`, `exampleUse`, `icon`, `availableOn`, `status`) and `types/feature.ts` (`id`, `title`, `summary`, `description`, `benefits`, `useCases`, `note`, `icon`, `status`, `visual`). One record feeds the home page, catalogue and feature page.
+
+## Design system
+
+| Token | Value |
+| --- | --- |
+| primary / dark / light | `#173D32` `#0D2821` `#E8F0ED` |
+| accent | `#F07832` |
+| background / surface | `#FFFFFF` `#F7F8F7` |
+| foreground / muted / border | `#17201D` `#5F6A66` `#E2E7E4` |
+| graphite | `#343A40` |
+| radius: button / card / hero | 12 / 20 / 28px |
+
+Two deliberate differences from the brief:
+
+- **Muted** is `#5F6A66`, slightly darker than `#68736F`, for contrast on tinted surfaces.
+- Orange buttons carry **dark** text, and small orange text uses `#A84A12`. White on `#F07832` fails WCAG AA.
+
+Type (Inter): hero 40–64px, H1 36–56px, H2 30–44px, H3 24px, body 16–18px, small 13–14px.
+
+Signature elements: engineering **dimension lines** (`DimensionLine`), a **blueprint grid** and **site contour lines** on dark sections.
+
+Motion: a short splash screen shows once per browser session (skippable, off for reduced motion, never hides content from search engines); hero slides up on load; sections reveal on scroll (Framer Motion); linked cards lift 4px; the hero phone floats gently. All respect "reduce motion".
+
+## Conventions
+
+- Server components by default; `"use client"` only for menu, active nav, search, accordion, form, reveal and download tracking.
+- Content lives in `data/`, not inside components.
+- `components/ui/` follows the shadcn/ui pattern (`components.json` is set up for adding more).
+- Custom Tailwind utilities must be registered in `lib/utils.ts`, or class merging can silently drop other classes.
+- Illustrations are always captioned as illustrations.
+- Never publish a screenshot showing a name, email or private project.
+
+## Responsive
+
+Mobile first. Breakpoints: 640, 768, 1024 (desktop navigation). Touch targets at least 40–44px. The screenshot strip scrolls sideways on small screens.
+
+## SEO
+
+Per-page title, description, canonical, Open Graph and Twitter card (`lib/metadata.ts`); generated social image; sitemap; robots; `SoftwareApplication` and `FAQPage` structured data.
+
+## Security
+
+| Layer | What is in place |
+| --- | --- |
+| SHA-256 file integrity | `experimental.sri` adds integrity hashes to script files (experimental in Next.js) |
+| Contact form | Checked in the browser, sent directly to Formspree. Spam trap field. Spam filtering and rate limits are set in the Formspree dashboard |
+| Browser policy | Content Security Policy allows connections only to this site, Formspree and (if enabled) Google Analytics |
+| Browser policy | Content Security Policy, frame blocking, nosniff, referrer, permissions and opener policies; HSTS when the site URL is HTTPS |
+| Server code | The site has no server-side API, so there is no custom endpoint to attack |
+
+SHA-256 is a hash, not encryption. Traffic is encrypted by HTTPS/TLS, which the host provides.
+
+Limits: the CSP allows inline scripts (needed by statically rendered Next.js pages). The form address is public, so anyone can post to it; abuse protection must be configured in Formspree.
+
+## Image sources
+
+Screenshots were cropped from real app captures (phone status and navigation bars removed). The projects screen has one personal project card removed. The settings screen has the cloud backup section masked (see the claims list in `TESTING.md`). The app icon was cropped from the home screen capture.

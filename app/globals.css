@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #173d32;
+  --color-primary-dark: #0d2821;
+  --color-primary-light: #e8f0ed;
+  --color-accent: #f07832;
+  /* Derived accents that keep small text at WCAG AA contrast. */
+  --color-accent-strong: #a84a12;
+  --color-accent-soft: #ffa366;
+  --color-mint: #8fd0b5;
+  --color-background: #ffffff;
+  --color-surface: #f7f8f7;
+  --color-foreground: #17201d;
+  --color-muted: #5f6a66;
+  --color-border: #e2e7e4;
+  --color-graphite: #343a40;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-button: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-hero: 1.75rem;
+
+  --shadow-card: 0 1px 2px rgb(13 40 33 / 0.05), 0 8px 24px rgb(13 40 33 / 0.06);
+  --shadow-raised: 0 24px 60px rgb(13 40 33 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Type scale: hero 40–64px, H1 36–56px, H2 30–44px, H3 24px. */
+@utility text-hero {
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+@utility text-h1 {
+  font-size: clamp(2.25rem, 1.6rem + 2.7vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+@utility text-h2 {
+  font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+@utility text-h3 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Drafting-paper grid used behind dark sections. */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
+/* Page entrance moves only: starting at opacity 0 would delay the largest paint.
+   Sections further down fade in with <Reveal>. */
+@keyframes enter {
+  from { transform: translateY(20px); }
+  to { transform: none; }
+}
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+@keyframes measure {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* Splash screen: hidden unless the inline script in <head> switches it on. */
+.splash { display: none; opacity: 1; transition: opacity 0.4s ease-out; }
+html[data-splash="on"] .splash { display: flex; }
+html[data-splash="on"] body { overflow: hidden; }
+.splash[data-leaving="true"] { opacity: 0; pointer-events: none; }
+@keyframes splash-pop { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }
+@keyframes splash-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.splash-logo { animation: splash-pop 0.6s ease-out both; }
+.splash-rise { animation: splash-rise 0.6s 0.2s ease-out both; }
+
+.animate-enter { animation: enter 0.6s ease-out both; }
+.animate-float { animation: float 7s ease-in-out infinite; }
+.animate-measure { animation: measure 0.9s 0.35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-enter, .animate-float, .animate-measure { animation: none; }
+  .splash { display: none !important; }
+}

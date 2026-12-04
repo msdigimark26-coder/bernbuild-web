@@ -1,0 +1,86 @@
+# BernBuild website
+
+Marketing and download website for the BernBuild Android app.
+*Measure accurately. Build confidently.*
+
+Next.js (App Router), TypeScript (strict), Tailwind CSS v4, shadcn/ui-style components, Framer Motion, Lucide. No database, no authentication, no payments.
+
+## Run it
+
+Requires Node.js 22.12 or newer.
+
+```bash
+npm install
+cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
+npm run dev                  # http://localhost:3000
+```
+
+| Command | Does |
+| --- | --- |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Route types + TypeScript |
+| `npm run check` | All of lint, typecheck and build |
+
+If `npm install` reports locked files, pause OneDrive sync or move the project out of OneDrive.
+
+## Environment variables
+
+All are optional locally. `NEXT_PUBLIC_*` values are baked in at build time, so **rebuild after changing them**.
+
+| Variable | Purpose | When empty |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, social cards | `http://localhost:3000` (**set before launch**) |
+| `NEXT_PUBLIC_PLAY_STORE_URL` | Download buttons | Buttons lead to a "not yet listed" notice |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | Support address | `support@buildmetric.app` (as shown in the app) |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4, including `download_click` events | No analytics |
+| `NEXT_PUBLIC_SOCIAL_X`, `_LINKEDIN`, `_YOUTUBE`, `_INSTAGRAM` | Footer social links | Hidden |
+| `NEXT_PUBLIC_FORMSPREE_URL` | Contact form address (Formspree) | The BernBuild form `mdeznewy` |
+| `NEXT_PUBLIC_LEGAL_NAME`, `_LEGAL_ADDRESS`, `_GRIEVANCE_OFFICER`, `_COURT_CITY` | Policy pages (**set before launch**) | Hidden; courts "in India" |
+
+## Where to change things
+
+| To change | Edit |
+| --- | --- |
+| Calculators | `data/calculators.ts` (`status`: `available`, `beta`, `coming-soon`) |
+| Features | `data/features.ts` |
+| Prices and Free/Pro comparison | `data/pricing.ts` (also the text in `data/faq.ts`, `app/pricing`, `app/terms`) |
+| FAQ | `data/faq.ts` |
+| Navigation | `data/navigation.ts` |
+| Brand name, WalkPlan name, disclaimers | `lib/constants.ts` |
+| Colours, type scale, radii | `app/globals.css` |
+| App screenshots | `public/screenshots/` |
+| Splash screen text and length | `components/shared/SplashScreen.tsx` (`SHOW_MS`) |
+| Contact form address | `lib/constants.ts` or `NEXT_PUBLIC_FORMSPREE_URL` |
+| "Powered by" partner name and link | `lib/constants.ts` (`poweredBy`) |
+| Product name | `lib/constants.ts` (`siteConfig.name`) and the text in `data/`, `app/` |
+
+## Deploy
+
+The site is set up for **Cloudflare Workers** with the OpenNext adapter. Follow [docs/DEPLOYMENT-CLOUDFLARE.md](docs/DEPLOYMENT-CLOUDFLARE.md): dashboard settings, build variables, domain, checks and rollback.
+
+```bash
+npm run preview   # build for Cloudflare and run it locally at http://localhost:8787
+npm run deploy    # build and deploy (after: npx wrangler login)
+```
+
+Another host that runs Next.js with a Node server also works (`npm ci && npm run build && npm start`, behind HTTPS).
+
+After deploying: open `/sitemap.xml` and `/robots.txt` and check they show your domain, send a test message from `/contact`, and submit the sitemap in Google Search Console.
+
+## Before launch
+
+- [ ] Set `NEXT_PUBLIC_SITE_URL`, and `NEXT_PUBLIC_PLAY_STORE_URL` once the app is public.
+- [ ] Confirm `support@buildmetric.app` receives mail.
+- [ ] In Formspree, confirm the notification email, spam protection (reCAPTCHA) and allowed domain for the form.
+- [ ] Send a test message from `/contact` on the live site.
+- [ ] Serve the site over HTTPS only, and set `NEXT_PUBLIC_SITE_URL` to the `https://` address so HSTS is sent.
+- [ ] Set the legal name, address, grievance officer and court city.
+- [ ] Review of `/privacy`, `/terms` and `/content-rights` by an Indian lawyer; remove the "Draft" notice in `components/shared/LegalPage.tsx`.
+- [ ] Confirm the product claims listed in [docs/TESTING.md](docs/TESTING.md#claims-to-confirm).
+- [ ] If analytics is enabled, decide whether a cookie consent notice is needed.
+- [ ] Replace the logo cropped from a screenshot with the original artwork.
+- [ ] Replace the drawn illustrations (AR, level, floor plan, estimate) with real app captures.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for structure and conventions.
