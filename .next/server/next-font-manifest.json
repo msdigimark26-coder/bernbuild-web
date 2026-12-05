@@ -1,33 +1,63 @@
 {
   "app": {
-    "[project]/app/_not-found/page": [
+    "[project]/app/(en)/[...rest]/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/about/page": [
+    "[project]/app/(en)/about/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/calculators/page": [
+    "[project]/app/(en)/calculators/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/contact/page": [
+    "[project]/app/(en)/contact/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/content-rights/page": [
+    "[project]/app/(en)/content-rights/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/features/page": [
+    "[project]/app/(en)/features/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/page": [
+    "[project]/app/(en)/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/pricing/page": [
+    "[project]/app/(en)/pricing/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/privacy/page": [
+    "[project]/app/(en)/privacy/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ],
-    "[project]/app/terms/page": [
+    "[project]/app/(en)/terms/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/[...rest]/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/about/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/calculators/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/contact/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/content-rights/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/features/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/pricing/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/privacy/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+    ],
+    "[project]/app/ta/terms/page": [
       "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
     ]
   },

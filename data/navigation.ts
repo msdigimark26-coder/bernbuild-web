@@ -1,40 +1,46 @@
+import type { Dictionary } from "@/dictionaries";
+import { localePath, type Locale } from "@/lib/i18n";
 import type { NavItem } from "@/types/navigation";
 
-export const primaryNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Features", href: "/features" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-];
+export function primaryNav(lang: Locale, t: Dictionary): NavItem[] {
+  return [
+    { label: t.nav.home, href: localePath(lang, "/") },
+    { label: t.nav.features, href: localePath(lang, "/features") },
+    { label: t.nav.pricing, href: localePath(lang, "/pricing") },
+    { label: t.nav.about, href: localePath(lang, "/about") },
+  ];
+}
 
-export const mobileNav: NavItem[] = [
-  ...primaryNav.slice(0, 2),
-  { label: "Calculators", href: "/calculators" },
-  ...primaryNav.slice(2),
-];
+export function mobileNav(lang: Locale, t: Dictionary): NavItem[] {
+  const items = primaryNav(lang, t);
+  return [...items.slice(0, 2), { label: t.nav.calculators, href: localePath(lang, "/calculators") }, ...items.slice(2)];
+}
 
-export const footerNav: { title: string; items: NavItem[] }[] = [
-  {
-    title: "Product",
-    items: [
-      { label: "Features", href: "/features" },
-      { label: "Calculators", href: "/calculators" },
-      { label: "Pricing", href: "/pricing" },
-    ],
-  },
-  {
-    title: "Company",
-    items: [
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    items: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms & Conditions", href: "/terms" },
-      { label: "Content Rights", href: "/content-rights" },
-    ],
-  },
-];
+export function footerNav(lang: Locale, t: Dictionary): { title: string; items: NavItem[] }[] {
+  const p = (path: string) => localePath(lang, path);
+  return [
+    {
+      title: t.footer.product,
+      items: [
+        { label: t.nav.features, href: p("/features") },
+        { label: t.nav.calculators, href: p("/calculators") },
+        { label: t.nav.pricing, href: p("/pricing") },
+      ],
+    },
+    {
+      title: t.footer.company,
+      items: [
+        { label: t.nav.about, href: p("/about") },
+        { label: t.nav.contact, href: p("/contact") },
+      ],
+    },
+    {
+      title: t.footer.legal,
+      items: [
+        { label: t.footer.privacy, href: p("/privacy") },
+        { label: t.footer.terms, href: p("/terms") },
+        { label: t.footer.contentRights, href: p("/content-rights") },
+      ],
+    },
+  ];
+}

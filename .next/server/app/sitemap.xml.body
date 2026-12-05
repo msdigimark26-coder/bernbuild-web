@@ -1,47 +1,128 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
 <loc>http://localhost:3000</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta" />
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta" />
 <changefreq>monthly</changefreq>
 <priority>1</priority>
 </url>
 <url>
 <loc>http://localhost:3000/features</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/features" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/features" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/features</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/features" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/features" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>http://localhost:3000/calculators</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/calculators" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/calculators" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/calculators</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/calculators" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/calculators" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>http://localhost:3000/pricing</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/pricing" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/pricing" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/pricing</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/pricing" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/pricing" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>http://localhost:3000/about</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/about" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/about" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/about</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/about" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/about" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>http://localhost:3000/contact</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/contact" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/contact" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/contact</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/contact" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/contact" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>http://localhost:3000/privacy</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/privacy" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/privacy" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/privacy</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/privacy" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/privacy" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>http://localhost:3000/terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/terms" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/terms" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/terms" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/terms" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>http://localhost:3000/content-rights</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/content-rights" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/content-rights" />
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>http://localhost:3000/ta/content-rights</loc>
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/content-rights" />
+<xhtml:link rel="alternate" hreflang="ta" href="http://localhost:3000/ta/content-rights" />
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>

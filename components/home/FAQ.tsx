@@ -2,9 +2,9 @@ import { faqSchema, JsonLd } from "@/components/shared/JsonLd";
 import { Section } from "@/components/shared/Section";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { FaqAccordion } from "@/components/ui/accordion";
-import type { Faq } from "@/data/faq";
+import type { Faq } from "@/dictionaries/types";
 
-export function FAQ({ items, title = "Frequently asked questions" }: { items: Faq[]; title?: string }) {
+export function FAQ({ items, title }: { items: Faq[]; title: string }) {
   return (
     <Section tone="surface">
       <JsonLd data={faqSchema(items)} />

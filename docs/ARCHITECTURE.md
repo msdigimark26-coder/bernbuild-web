@@ -19,15 +19,29 @@ Desktop navigation: Home, Features, Pricing, About, Download App. The mobile men
 ## Structure
 
 ```
-app/          routes, metadata, sitemap, robots, social image
-components/   layout/ home/ calculators/ shared/ ui/
-data/         content: calculators, features, faq, pricing, walkplan, navigation
-lib/          constants, metadata, contact validation, utils
-types/        calculator, feature, navigation
-public/       logo/ screenshots/
+app/(en)/     English pages at /, /features …   (own root layout, lang="en")
+app/ta/       Tamil pages at /ta, /ta/features … (own root layout, lang="ta")
+app/          sitemap, robots, social image, icons, globals.css
+components/   pages/ (shared page bodies) layout/ home/ calculators/ shared/ ui/
+dictionaries/ en.ts, ta.ts (all text), small.ts (404/error text), types.ts
+data/         structure only: features, calculators, pricing, navigation
+lib/          i18n, constants, metadata, contact validation, head-scripts, rich text
 ```
 
-Flow: **pages → components → data → utilities**.
+Each route file in `app/(en)` and `app/ta` is a 4-line wrapper that renders the shared component from `components/pages` with a fixed language. There are no rewrites or middleware: every address maps directly to a file, which keeps static generation and Cloudflare deployment simple.
+
+### Languages
+
+- `lib/i18n.ts`: `localePath(lang, path)` builds links; `splitLocale` reads the language from a browser path.
+- Every page sets `<html lang>`, a canonical address and `hreflang` alternates (en, ta, x-default). The sitemap lists both languages with alternates.
+- The language switch links to the same page in the other language.
+- Tamil uses Noto Sans Tamil (loaded only when Tamil glyphs appear) with larger line height and no negative letter spacing.
+- The social share image is English only (the image renderer has no Tamil font).
+- Tamil policy pages state that the English version prevails.
+
+### Theme
+
+Colours are CSS variables. `[data-theme="dark"]` redefines them; `--color-brand` is used for green text and borders so it can turn light green in dark mode. A script in `<head>` (`lib/head-scripts.ts`) applies the saved or device theme before the first paint. Without JavaScript, `prefers-color-scheme` applies.
 
 ## Data models
 
@@ -88,4 +102,4 @@ Limits: the CSP allows inline scripts (needed by statically rendered Next.js pag
 
 ## Image sources
 
-Screenshots were cropped from real app captures (phone status and navigation bars removed). The projects screen has one personal project card removed. The settings screen has the cloud backup section masked (see the claims list in `TESTING.md`). The app icon was cropped from the home screen capture.
+Screenshots were cropped from real app captures (phone status and navigation bars removed). The home, calculators and projects screens (`*-screen.webp`, captured 5 December 2026) are used in the "Inside the app" section, the hero and some feature cards; the projects capture has a personal project card covered. These captures still show the app's old name, BuildMetric. The settings screen has the cloud backup section masked (see the claims list in `TESTING.md`). The app icon was cropped from the home screen capture.

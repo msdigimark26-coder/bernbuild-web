@@ -11,6 +11,8 @@ The contact form now sends directly from the browser to Formspree, and the site'
 - Messages are now processed by a third party. The Privacy Policy has been updated to say so.
 - The browser policy now allows connections to formspree.io.
 
+**Update — 4 December 2026:** adding the Cloudflare adapter brought in 4 moderate advisories (terser, inside `@opennextjs/cloudflare`). They affect build tools only, not the running site; the check below that reported 0 vulnerabilities predates this. `npm audit fix --force` would install an incompatible old adapter, so wait for an adapter update.
+
 The rest of this report was written before the change and is kept for the record.
 
 ## Scope

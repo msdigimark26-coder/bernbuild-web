@@ -2,33 +2,38 @@
   "headers": {
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
-    "x-next-cache-tags": "_N_T_/layout,_N_T_/calculators/layout,_N_T_/calculators/page,_N_T_/calculators"
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(en)/layout,_N_T_/(en)/calculators/layout,_N_T_/(en)/calculators/page,_N_T_/calculators"
   },
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/_index",
-    "/calculators/__PAGE__"
+    "/!KGVuKQ",
+    "/!KGVuKQ/calculators/__PAGE__"
   ],
   "prefetchHints": {
-    "hints": 0,
+    "hints": 64,
     "slots": {
       "children": {
-        "hints": 64,
+        "hints": 32,
         "slots": {
           "children": {
-            "hints": 160,
-            "slots": null
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
           }
         }
       }
     }
   },
   "routeCache": {
-    "key": "/route-cache/APP_PAGE/b579fd8dba9c2f138925c54aaef26fdcf5c1bac8576615f985010686143356a5/$/calculators",
+    "key": "/route-cache/APP_PAGE/fb1aad16ef036386d705abd2a461433aa11eab62e559c414ccd2d1ad96359773/$/calculators",
     "owner": {
       "kind": "APP_PAGE",
-      "sourceRoute": "/calculators/page"
+      "sourceRoute": "/(en)/calculators/page"
     },
     "isFallback": false
   }

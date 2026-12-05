@@ -1,30 +1,26 @@
-2:"$Sreact.fragment"
-3:"/_next/static/chunks/07r-ndd1dn9-r.js"
-4:I[39756,["$3"],"default"]
-5:I[37457,["$3"],"default"]
-a:"/_next/static/chunks/2yg8srv8ei5s4.js"
-b:"/_next/static/chunks/3st8e5jjnlwam.js"
-c:"/_next/static/chunks/3-heawkxxyd-5.js"
-d:"/_next/static/chunks/1xz0t0ozci65c.js"
-e:I[22016,["$a","$b","$c","$d"],""]
-f:I[97367,["$3"],"OutletBoundary"]
-10:"$Sreact.suspense"
-13:"ViewportBoundary"
-14:I[97367,["$3"],"$13"]
-15:"MetadataBoundary"
-16:I[97367,["$3"],"$15"]
-17:I[27201,["$3"],"IconMark"]
-7:X
-7:C
-8:X
-9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-24 text-center","children":[["$","h1",null,{"className":"text-h1 font-bold","children":"Page not found"}],["$","p",null,{"className":"mt-4 text-muted","children":"That address does not match any page on this site."}],["$","$Le",null,{"href":"/","children":"Back to home","className":"inline-flex items-center justify-center gap-2 rounded-button text-center font-semibold transition-colors disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-white hover:bg-primary-dark min-h-11 px-5 py-2 text-sm mt-8","ref":null}]]}],null,["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$8"}}]]
-1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
-0:{"t":{"t":{"s":"","h":20,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#173D32"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"BernBuild — Construction Calculator & Site Productivity App"}],["$","meta","1",{"name":"description","content":"BernBuild is a construction calculator and site productivity app: material takeoffs, AR measurement, digital level, floor planning, projects and estimates."}],["$","meta","2",{"name":"application-name","content":"BernBuild"}],["$","meta","3",{"property":"og:title","content":"BernBuild — Construction Calculator & Site Productivity App"}],["$","meta","4",{"property":"og:description","content":"BernBuild is a construction calculator and site productivity app: material takeoffs, AR measurement, digital level, floor planning, projects and estimates."}],["$","meta","5",{"property":"og:image","content":"http://localhost:3000/opengraph-image?ccc91bed30701b96"}],["$","meta","6",{"property":"og:image:type","content":"image/png"}],["$","meta","7",{"property":"og:image:width","content":"1200"}],["$","meta","8",{"property":"og:image:height","content":"630"}],["$","meta","9",{"property":"og:image:alt","content":"BernBuild — Measure accurately. Build confidently."}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"BernBuild — Construction Calculator & Site Productivity App"}],["$","meta","12",{"name":"twitter:description","content":"BernBuild is a construction calculator and site productivity app: material takeoffs, AR measurement, digital level, floor planning, projects and estimates."}],["$","meta","13",{"name":"twitter:image","content":"http://localhost:3000/opengraph-image?ccc91bed30701b96"}],["$","meta","14",{"name":"twitter:image:alt","content":"BernBuild — Measure accurately. Build confidently."}],["$","meta","15",{"name":"twitter:image:type","content":"image/png"}],["$","meta","16",{"name":"twitter:image:width","content":"1200"}],["$","meta","17",{"name":"twitter:image:height","content":"630"}],["$","link","18",{"rel":"icon","href":"/icon.png?icon.22-7s9i833kwi.png","sizes":"192x192","type":"image/png"}],["$","link","19",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3cilzl9g7noh4.png","sizes":"180x180","type":"image/png"}],["$","$L17","20",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$8"}},"a":"$@19","u":"$@1a","b":"KaJ1t7wSIYNkHGf53KY86"}
-11:null
-1a:true
-8:300
-8:C
-19:0
-6:"$undefined"
-18:"$undefined"
-12:"$undefined"
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/07r-ndd1dn9-r.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+13:I[27201,["$2"],"IconMark"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$6"}}]]
+7:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","meta","0",{"property":"og:image","content":"http://localhost:3000/opengraph-image?05d0c7f559ed259e"}],["$","meta","1",{"property":"og:image:type","content":"image/png"}],["$","meta","2",{"property":"og:image:width","content":"1200"}],["$","meta","3",{"property":"og:image:height","content":"630"}],["$","meta","4",{"property":"og:image:alt","content":"BernBuild — Measure accurately. Build confidently."}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:image","content":"http://localhost:3000/opengraph-image?05d0c7f559ed259e"}],["$","meta","7",{"name":"twitter:image:alt","content":"BernBuild — Measure accurately. Build confidently."}],["$","meta","8",{"name":"twitter:image:type","content":"image/png"}],["$","meta","9",{"name":"twitter:image:width","content":"1200"}],["$","meta","10",{"name":"twitter:image:height","content":"630"}],["$","link","11",{"rel":"icon","href":"/icon.png?icon.22-7s9i833kwi.png","sizes":"192x192","type":"image/png"}],["$","link","12",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3cilzl9g7noh4.png","sizes":"180x180","type":"image/png"}],["$","$L13","13",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$6"}},"a":"$@15","u":"$@16","b":"kREGKF5KhlEt_LmXR9cBL"}
+d:null
+6:300
+16:true
+6:C
+15:0
+8:"$undefined"
+5:"$undefined"
+14:"$undefined"
+e:"$undefined"

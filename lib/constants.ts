@@ -4,9 +4,6 @@ const env = (value: string | undefined) => value?.trim() || undefined;
 export const siteConfig = {
   name: "BernBuild",
   proName: "BernBuild Pro",
-  tagline: "Measure accurately. Build confidently.",
-  description:
-    "BernBuild is a construction calculator and site productivity app: material takeoffs, AR measurement, digital level, floor planning, projects and estimates.",
   url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000").replace(/\/$/, ""),
   playStoreUrl: env(process.env.NEXT_PUBLIC_PLAY_STORE_URL),
   supportEmail: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) ?? "support@buildmetric.app",
@@ -38,23 +35,11 @@ export const legal = {
   address: env(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
   grievanceOfficer: env(process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER),
   courtCity: env(process.env.NEXT_PUBLIC_COURT_CITY),
-  updated: "1 December 2026",
 };
 
-/** Public name of the floor planning feature. Change here to rename it site-wide. */
+/** Brand name of the floor planning feature (same in every language). Page text lives in dictionaries/. */
 export const walkPlan = {
   name: "WalkPlan",
   fullName: "BernBuild WalkPlan™",
-  tagline: "Plan it. Walk it. Build it.",
 };
 
-export const disclaimers = {
-  estimates:
-    "Results are estimates for planning and takeoff. Structural design, mix design and code compliance must be checked by a qualified engineer.",
-  walkPlan:
-    "WalkPlan produces conceptual floor plans. They are not certified architectural or structural drawings.",
-  design:
-    "Civil Pro design calculators support, but do not replace, the judgement of a qualified engineer. Verify every result against site data and the applicable codes before use.",
-  sensors:
-    "Camera and sensor measurements are approximate and depend on your device and conditions. Verify critical dimensions with calibrated tools.",
-};

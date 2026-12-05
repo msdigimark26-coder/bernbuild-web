@@ -5,7 +5,9 @@ export interface ContactInput {
   message: string;
 }
 
-export type ContactErrors = Partial<Record<keyof ContactInput, string>>;
+/** "invalid" = missing or too short; "tooLong" = over the limit. Messages come from the dictionary. */
+export type ContactErrorCode = "invalid" | "tooLong";
+export type ContactErrors = Partial<Record<keyof ContactInput, ContactErrorCode>>;
 
 export const contactLimits = { name: 80, email: 254, subject: 120, message: 4000 } as const;
 
@@ -25,12 +27,12 @@ export function parseContact(source: Record<string, unknown>) {
   };
 
   const errors: ContactErrors = {};
-  if (data.name.length < 2) errors.name = "Enter your name.";
-  if (!EMAIL.test(data.email)) errors.email = "Enter a valid email address.";
-  if (data.subject.length < 3) errors.subject = "Enter a subject of at least 3 characters.";
-  if (data.message.length < 10) errors.message = "Enter a message of at least 10 characters.";
+  if (data.name.length < 2) errors.name = "invalid";
+  if (!EMAIL.test(data.email)) errors.email = "invalid";
+  if (data.subject.length < 3) errors.subject = "invalid";
+  if (data.message.length < 10) errors.message = "invalid";
   for (const key of Object.keys(contactLimits) as (keyof ContactInput)[]) {
-    if (data[key].length > contactLimits[key]) errors[key] = `Keep this under ${contactLimits[key]} characters.`;
+    if (data[key].length > contactLimits[key]) errors[key] = "tooLong";
   }
 
   return { data, errors, valid: Object.keys(errors).length === 0 };

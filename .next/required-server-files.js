@@ -347,6 +347,11 @@ self.__SERVER_FILES_MANIFEST={
         "source": "/walkplan",
         "destination": "/features#walkplan",
         "permanent": true
+      },
+      {
+        "source": "/ta/walkplan",
+        "destination": "/ta/features#walkplan",
+        "permanent": true
       }
     ]
   },

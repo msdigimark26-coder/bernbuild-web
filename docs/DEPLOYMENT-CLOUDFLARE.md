@@ -38,6 +38,14 @@ The site runs on **Cloudflare Workers** through the OpenNext adapter (`@opennext
 
 No secrets are needed.
 
+## Troubleshooting
+
+| Error in the build log | Cause and fix |
+| --- | --- |
+| `Could not find compiled Open Next config, did you run the build command?` | The build command is `npm run build` (a plain Next.js build). Set it to `npx opennextjs-cloudflare build`. Do **not** change the `build` script in package.json to the OpenNext command: OpenNext calls that script itself, so it would loop |
+| `Fetching repository failed` | Cloudflare cannot read the repository. Check the Cloudflare GitHub app has access, and that the repository uses the standard SHA-1 format |
+| `4 moderate severity vulnerabilities` during install | Comes from build tools inside the OpenNext adapter (terser). Build-time only. Do not run `npm audit fix --force`: it would downgrade the adapter to an incompatible version. Update the adapter when a fixed version is released |
+
 ## Test before deploying
 
 ```

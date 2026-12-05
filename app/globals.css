@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
+/* `dark:` utilities follow the theme chosen with the header switch (html[data-theme="dark"]). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-primary: #173d32;
   --color-primary-dark: #0d2821;
   --color-primary-light: #e8f0ed;
+  /* Brand green for text, icons and borders. Light green in dark mode (see below). */
+  --color-brand: #173d32;
   --color-accent: #f07832;
   /* Derived accents that keep small text at WCAG AA contrast. */
   --color-accent-strong: #a84a12;
@@ -16,7 +21,8 @@
   --color-border: #e2e7e4;
   --color-graphite: #343a40;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Inter for Latin text; Noto Sans Tamil fills in Tamil glyphs. */
+  --font-sans: var(--font-inter), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
 
   --radius-button: 0.75rem;
   --radius-card: 1.25rem;
@@ -24,6 +30,40 @@
 
   --shadow-card: 0 1px 2px rgb(13 40 33 / 0.05), 0 8px 24px rgb(13 40 33 / 0.06);
   --shadow-raised: 0 24px 60px rgb(13 40 33 / 0.28);
+}
+
+/* Dark theme: same token names, darker values. Dark green sections keep their colours. */
+:root {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0e1513;
+  --color-surface: #141e1a;
+  --color-foreground: #e6eeea;
+  --color-muted: #a2b0aa;
+  --color-border: #2a3833;
+  --color-primary-light: #1c3329;
+  --color-brand: #8fd0b5;
+  --color-accent-strong: #ffa366;
+  --color-graphite: #cdd6d2;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.3);
+}
+/* Without JavaScript the switch never runs, so follow the device setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-background: #0e1513;
+    --color-surface: #141e1a;
+    --color-foreground: #e6eeea;
+    --color-muted: #a2b0aa;
+    --color-border: #2a3833;
+    --color-primary-light: #1c3329;
+    --color-brand: #8fd0b5;
+    --color-accent-strong: #ffa366;
+    --color-graphite: #cdd6d2;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.3);
+  }
 }
 
 @layer base {
@@ -35,6 +75,11 @@
     background: var(--color-background);
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
   }
   :focus-visible {
     outline: 3px solid var(--color-accent);
@@ -62,6 +107,31 @@
   font-size: 1.5rem;
   line-height: 1.3;
   letter-spacing: -0.01em;
+}
+
+/* Tamil words are long and the script needs more line height and no negative tracking. */
+:lang(ta) .text-hero {
+  font-size: clamp(1.6rem, 0.95rem + 3.2vw, 3.25rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+:lang(ta) .text-h1 {
+  font-size: clamp(1.5rem, 1.05rem + 2.3vw, 2.9rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+:lang(ta) .text-h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+:lang(ta) .text-h3 {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+:lang(ta) body {
+  line-height: 1.7;
 }
 
 /* Drafting-paper grid used behind dark sections. */

@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import Link from "next/link";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { siteConfig } from "@/lib/constants";
+import { localePath, type Locale } from "@/lib/i18n";
 
 declare global {
   interface Window {
@@ -13,17 +14,19 @@ declare global {
 
 /**
  * Links to Google Play once NEXT_PUBLIC_PLAY_STORE_URL is set. Until then it
- * leads to the on-page availability notice, never to a made-up store link.
+ * leads to the availability notice on the home page, never to a made-up store link.
  */
 export function DownloadButton({
-  label = "Download App",
+  label,
+  lang,
   location,
   size,
   variant = "accent",
   className,
   onNavigate,
 }: {
-  label?: string;
+  label: string;
+  lang: Locale;
   /** Where the button sits, reported to analytics. */
   location: string;
   size?: ButtonProps["size"];
@@ -33,7 +36,7 @@ export function DownloadButton({
 }) {
   const url = siteConfig.playStoreUrl;
   const handleClick = () => {
-    window.gtag?.("event", "download_click", { location, store_live: Boolean(url) });
+    window.gtag?.("event", "download_click", { location, language: lang, store_live: Boolean(url) });
     onNavigate?.();
   };
   const content = (
@@ -48,7 +51,7 @@ export function DownloadButton({
       {url ? (
         <a href={url} target="_blank" rel="noopener noreferrer" onClick={handleClick}>{content}</a>
       ) : (
-        <Link href="/#download" onClick={handleClick}>{content}</Link>
+        <Link href={`${localePath(lang, "/")}#download`} onClick={handleClick}>{content}</Link>
       )}
     </Button>
   );

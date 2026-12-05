@@ -62,6 +62,23 @@ Built with `opennextjs-cloudflare build` (succeeds on Windows) and run in Cloudf
 
 **Not tested:** a real deployment to Cloudflare, the dashboard build, a custom domain, Cloudflare's Linux builder, the live Images binding, and whether the Cloudflare builder can read the project's GitHub repository.
 
+## English/Tamil, dark mode and new features — 5 December 2026
+
+| Check | Result |
+| --- | --- |
+| Lint, type check, production build | Pass (25 routes) |
+| Cloudflare (OpenNext) build and local Cloudflare engine | Pass; full suite below passes there too |
+| 18 pages (9 × 2 languages), redirects, 404s in both languages, sitemap (18 entries with alternates), html lang, canonical, hreflang | Pass |
+| Light and dark, at 320/390/1440px, 16 pages: overflow, one h1, axe including colour contrast, console errors | Pass |
+| Clipped text, 18 pages × 320/360/390/768px | None (after fixing the Tamil hero, header and capability strip) |
+| Theme switch: device default, toggle, remembered, no-JavaScript dark | Pass |
+| Language switch keeps the same page both ways; Tamil menus stay Tamil | Pass |
+| Calculator search in Tamil with Tamil and English words | Pass |
+| Tamil contact form validation and sending (simulated Formspree) | Pass |
+| Splash in Tamil; earlier splash (15), footer form (9), contact (27) suites | Pass |
+
+Lighthouse (local, simulated mobile): English 96–100 performance; Tamil 84–97 across runs, because Tamil text needs about twice the layout work. Visible loading time is the same in both (about 0.9–1.0 s). Accessibility, best practices and SEO: 100.
+
 ## Not tested
 
 - Real iPhone, Android or Safari/Firefox browsers.
@@ -84,6 +101,10 @@ Built with `opennextjs-cloudflare build` (succeeds on Windows) and run in Cloudf
 | Android app | App screenshots | — |
 | Available in English and Tamil | Product owner | The settings capture shows English (International) |
 | Policy statements: Google sign-in data, Google Drive backup, Google Play payments, no sale of data | App screenshots and assumption | Does the app also use analytics, crash reporting or ads SDKs? If so, the privacy policy must say so. |
+| Compass: shows north and bearing in degrees | Feature name only | Confirm what the app shows |
+| Site Map: locate a site, help the team reach it | Feature name only | Confirm what the map does (saving sites? sharing?) and whether it works offline |
+| Google Cloud Backup: projects, estimates, rates and PDFs; restore on a new phone | Earlier app screen (Google Drive backup) + feature name | Is it Google Drive or Google Cloud Storage run by BernBuild? Free or Pro? The privacy policy depends on the answer |
+| Tamil translation of the whole site | Written by the AI assistant | Review by a fluent Tamil speaker, especially the policy pages |
 | Roadmap ideas on `/about` | Roadmap PDF | Happy to publish these? |
 | Example uses, benefits, "Why" and "Problems it solves" copy | Written for this site | Read and approve. |
 

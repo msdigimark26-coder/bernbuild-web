@@ -18,6 +18,12 @@
       "destination": "/features#walkplan",
       "statusCode": 308,
       "regex": "^(?!/_next)/walkplan(?:/)?$"
+    },
+    {
+      "source": "/ta/walkplan",
+      "destination": "/ta/features#walkplan",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/ta/walkplan(?:/)?$"
     }
   ],
   "headers": [
@@ -58,7 +64,24 @@
     "afterFiles": [],
     "fallback": []
   },
-  "dynamicRoutes": [],
+  "dynamicRoutes": [
+    {
+      "page": "/ta/[...rest]",
+      "regex": "^/ta/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPrest": "nxtPrest"
+      },
+      "namedRegex": "^/ta/(?<nxtPrest>.+?)(?:/)?$"
+    },
+    {
+      "page": "/[...rest]",
+      "regex": "^/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPrest": "nxtPrest"
+      },
+      "namedRegex": "^/(?<nxtPrest>.+?)(?:/)?$"
+    }
+  ],
   "staticRoutes": [
     {
       "page": "/",
@@ -149,6 +172,60 @@
       "regex": "^/sitemap\\.xml(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/ta",
+      "regex": "^/ta(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta(?:/)?$"
+    },
+    {
+      "page": "/ta/about",
+      "regex": "^/ta/about(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/about(?:/)?$"
+    },
+    {
+      "page": "/ta/calculators",
+      "regex": "^/ta/calculators(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/calculators(?:/)?$"
+    },
+    {
+      "page": "/ta/contact",
+      "regex": "^/ta/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/contact(?:/)?$"
+    },
+    {
+      "page": "/ta/content-rights",
+      "regex": "^/ta/content\\-rights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/content\\-rights(?:/)?$"
+    },
+    {
+      "page": "/ta/features",
+      "regex": "^/ta/features(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/features(?:/)?$"
+    },
+    {
+      "page": "/ta/pricing",
+      "regex": "^/ta/pricing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/pricing(?:/)?$"
+    },
+    {
+      "page": "/ta/privacy",
+      "regex": "^/ta/privacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/privacy(?:/)?$"
+    },
+    {
+      "page": "/ta/terms",
+      "regex": "^/ta/terms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ta/terms(?:/)?$"
     },
     {
       "page": "/terms",

@@ -41,20 +41,28 @@ All are optional locally. `NEXT_PUBLIC_*` values are baked in at build time, so 
 
 ## Where to change things
 
+The site is in **English** (`/features`) and **Tamil** (`/ta/features`). All visible text lives in two files with the same shape:
+
+- `dictionaries/en.ts`: English
+- `dictionaries/ta.ts`: Tamil (TypeScript reports an error if a key is missing)
+
 | To change | Edit |
 | --- | --- |
-| Calculators | `data/calculators.ts` (`status`: `available`, `beta`, `coming-soon`) |
-| Features | `data/features.ts` |
-| Prices and Free/Pro comparison | `data/pricing.ts` (also the text in `data/faq.ts`, `app/pricing`, `app/terms`) |
-| FAQ | `data/faq.ts` |
-| Navigation | `data/navigation.ts` |
-| Brand name, WalkPlan name, disclaimers | `lib/constants.ts` |
-| Colours, type scale, radii | `app/globals.css` |
+| Any wording, in either language | `dictionaries/en.ts` and `dictionaries/ta.ts` |
+| Which features appear, their order, icon, picture, "New" badge | `data/features.ts` (text: `features.items` in the dictionaries) |
+| Calculators | `data/calculators.ts` (text: `calculators.items`, `calculators.civil`) |
+| Prices and the Free/Pro table | `data/pricing.ts` (labels: `pricing` in the dictionaries) |
+| Menus | `data/navigation.ts` |
+| Page layouts (shared by both languages) | `components/pages/` |
+| Colours, dark mode, type scale | `app/globals.css` |
 | App screenshots | `public/screenshots/` |
-| Splash screen text and length | `components/shared/SplashScreen.tsx` (`SHOW_MS`) |
+| Splash screen length | `components/shared/SplashScreen.tsx` (`SHOW_MS`) |
 | Contact form address | `lib/constants.ts` or `NEXT_PUBLIC_FORMSPREE_URL` |
-| "Powered by" partner name and link | `lib/constants.ts` (`poweredBy`) |
-| Product name | `lib/constants.ts` (`siteConfig.name`) and the text in `data/`, `app/` |
+| "Powered by" partner | `lib/constants.ts` (`poweredBy`) |
+
+To add a page: create it in `components/pages/`, then add a 4-line entry file in both `app/(en)/` and `app/ta/`, and add its path to `app/sitemap.ts`.
+
+**Light/dark mode** follows the visitor's device until they use the sun/moon switch; their choice is saved in their browser.
 
 ## Deploy
 

@@ -2,7 +2,7 @@
 
 import * as Primitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
-import type { Faq } from "@/data/faq";
+import type { Faq } from "@/dictionaries/types";
 
 export function FaqAccordion({ items }: { items: Faq[] }) {
   return (

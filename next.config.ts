@@ -40,7 +40,10 @@ const nextConfig: NextConfig = {
   experimental: { sri: { algorithm: "sha256" } },
   // The WalkPlan page was merged into Features; keep old links working.
   async redirects() {
-    return [{ source: "/walkplan", destination: "/features#walkplan", permanent: true }];
+    return [
+      { source: "/walkplan", destination: "/features#walkplan", permanent: true },
+      { source: "/ta/walkplan", destination: "/ta/features#walkplan", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

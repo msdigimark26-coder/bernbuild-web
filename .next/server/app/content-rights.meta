@@ -2,33 +2,38 @@
   "headers": {
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
-    "x-next-cache-tags": "_N_T_/layout,_N_T_/content-rights/layout,_N_T_/content-rights/page,_N_T_/content-rights"
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(en)/layout,_N_T_/(en)/content-rights/layout,_N_T_/(en)/content-rights/page,_N_T_/content-rights"
   },
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/_index",
-    "/content-rights/__PAGE__"
+    "/!KGVuKQ",
+    "/!KGVuKQ/content-rights/__PAGE__"
   ],
   "prefetchHints": {
-    "hints": 0,
+    "hints": 64,
     "slots": {
       "children": {
-        "hints": 64,
+        "hints": 32,
         "slots": {
           "children": {
-            "hints": 160,
-            "slots": null
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
           }
         }
       }
     }
   },
   "routeCache": {
-    "key": "/route-cache/APP_PAGE/2c96fd63683b6473153b8ad6136e99cb44dc26e664faae187e678fd4deedc225/$/content-rights",
+    "key": "/route-cache/APP_PAGE/3d75c5291651c936b4cae2757eec932d08156fb2ced811c696f534d7246bbced/$/content-rights",
     "owner": {
       "kind": "APP_PAGE",
-      "sourceRoute": "/content-rights/page"
+      "sourceRoute": "/(en)/content-rights/page"
     },
     "isFallback": false
   }

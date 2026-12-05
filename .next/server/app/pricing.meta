@@ -2,33 +2,38 @@
   "headers": {
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
-    "x-next-cache-tags": "_N_T_/layout,_N_T_/pricing/layout,_N_T_/pricing/page,_N_T_/pricing"
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(en)/layout,_N_T_/(en)/pricing/layout,_N_T_/(en)/pricing/page,_N_T_/pricing"
   },
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/_index",
-    "/pricing/__PAGE__"
+    "/!KGVuKQ",
+    "/!KGVuKQ/pricing/__PAGE__"
   ],
   "prefetchHints": {
-    "hints": 0,
+    "hints": 64,
     "slots": {
       "children": {
-        "hints": 64,
+        "hints": 32,
         "slots": {
           "children": {
-            "hints": 160,
-            "slots": null
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
           }
         }
       }
     }
   },
   "routeCache": {
-    "key": "/route-cache/APP_PAGE/40dbf01fd0ea61688c1722eb63c7f79a732cb4edb713c7f704d9d90a28905f65/$/pricing",
+    "key": "/route-cache/APP_PAGE/2f4ea145204b82233b8f7f1e1fcd010f790ef29e5b19d30c879046e972a2c88e/$/pricing",
     "owner": {
       "kind": "APP_PAGE",
-      "sourceRoute": "/pricing/page"
+      "sourceRoute": "/(en)/pricing/page"
     },
     "isFallback": false
   }
