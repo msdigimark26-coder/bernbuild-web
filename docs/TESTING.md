@@ -83,6 +83,10 @@ Lighthouse (local, simulated mobile): English 96–100 performance; Tamil 84–9
 
 157 browser checks passed: splash on load of home, features, about, pricing, terms and a Tamil page; splash on moving between pages, ends by itself, skippable, page scrolls afterwards, none with reduce motion; floating badge visible and fixed while scrolling on 6 pages at 1886/390/320px in light and dark; "First 3 months free" on home and pricing in both languages; no sideways scroll; no console errors; axe clean on home and pricing (light and dark). No clipped text on 18 pages at 320–1886px.
 
+## Splash change — 6 December 2026
+
+The splash now shows when the site is opened and on every reload, and no longer when moving between pages through the menu. Checked: splash on first open and on reload, none after menu navigation, skippable, none with reduce motion.
+
 ## Not tested
 
 - Real iPhone, Android or Safari/Firefox browsers.

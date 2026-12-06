@@ -56,7 +56,7 @@ The site is in **English** (`/features`) and **Tamil** (`/ta/features`). All vis
 | Page layouts (shared by both languages) | `components/pages/` |
 | Colours, dark mode, type scale | `app/globals.css` |
 | App screenshots | `public/screenshots/` |
-| Splash screen length | `components/shared/SplashScreen.tsx` (`SHOW_MS`, `NAV_SHOW_MS`) |
+| Splash screen length | `components/shared/SplashScreen.tsx` (`SHOW_MS`) |
 | Floating "Powered by" button | `components/shared/FloatingPoweredBy.tsx` (text: `poweredBy.badge` in the dictionaries) |
 | "First 3 months free" offer | `pricing.trial` in the dictionaries |
 | Page width | `components/shared/Section.tsx` (`Container`) |

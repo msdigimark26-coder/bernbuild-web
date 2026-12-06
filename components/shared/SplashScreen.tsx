@@ -1,45 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/constants";
 import { ContourLines } from "./ContourLines";
 
-/** How long the splash shows when a page is first opened, and when moving to another page inside the site. */
 const SHOW_MS = 1600;
-const NAV_SHOW_MS = 1100;
 const FADE_MS = 400;
 
-/** True once the first page of this visit has been handled (the inline <head> script covers that one). */
-let booted = false;
-
 /**
- * Intro screen shown every time a page is opened: on a full page load and on each move
- * to another page within the site. Skippable by any tap or key; never shown with "reduce motion".
+ * Intro screen shown when the site is opened and on every reload (any full page load).
+ * Moving between pages through the menu does not show it again.
+ * Skippable by any tap or key; never shown with "reduce motion".
  *
- * The overlay is always in the HTML but hidden by CSS. For the first page, the script in <head>
- * (lib/head-scripts.ts) switches it on before the first paint. Visitors without JavaScript and
- * search engines never see it, and no page content is hidden behind it in the HTML.
+ * The overlay is always in the HTML but hidden by CSS. The script in <head> (lib/head-scripts.ts)
+ * switches it on before the first paint, so visitors without JavaScript and search engines never
+ * see it, and no page content is hidden behind it in the HTML.
  */
-export function SplashScreen(props: { tagline: string; poweredBy: string }) {
-  const pathname = usePathname();
-  // A new key per page remounts the overlay, which restarts its animations.
-  return <SplashOverlay key={pathname} {...props} />;
-}
-
-function SplashOverlay({ tagline, poweredBy }: { tagline: string; poweredBy: string }) {
+export function SplashScreen({ tagline, poweredBy }: { tagline: string; poweredBy: string }) {
   const [leaving, setLeaving] = useState(false);
 
-  // Layout effect: switch the overlay on before the browser paints the new page.
-  useLayoutEffect(() => {
+  useEffect(() => {
     const root = document.documentElement;
-    const firstPage = !booted;
-    booted = true;
-    if (!firstPage) {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      root.dataset.splash = "on";
-    }
     if (root.dataset.splash !== "on") return;
 
     const timers: number[] = [];
@@ -48,7 +30,7 @@ function SplashOverlay({ tagline, poweredBy }: { tagline: string; poweredBy: str
       setLeaving(true);
       timers.push(window.setTimeout(finish, FADE_MS));
     };
-    timers.push(window.setTimeout(leave, firstPage ? SHOW_MS : NAV_SHOW_MS));
+    timers.push(window.setTimeout(leave, SHOW_MS));
     const skip = () => {
       timers.forEach(clearTimeout);
       leave();
@@ -60,7 +42,6 @@ function SplashOverlay({ tagline, poweredBy }: { tagline: string; poweredBy: str
       timers.forEach(clearTimeout);
       window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
-      finish();
     };
   }, []);
 
