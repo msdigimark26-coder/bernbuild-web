@@ -57,6 +57,7 @@ Colours are CSS variables. `[data-theme="dark"]` redefines them; `--color-brand`
 | foreground / muted / border | `#17201D` `#5F6A66` `#E2E7E4` |
 | graphite | `#343A40` |
 | radius: button / card / hero | 12 / 20 / 28px |
+| page width | up to 1680px (`Container` in `components/shared/Section.tsx`); text blocks keep their own narrower widths |
 
 Two deliberate differences from the brief:
 
@@ -67,7 +68,7 @@ Type (Inter): hero 40–64px, H1 36–56px, H2 30–44px, H3 24px, body 16–18p
 
 Signature elements: engineering **dimension lines** (`DimensionLine`), a **blueprint grid** and **site contour lines** on dark sections.
 
-Motion: a short splash screen shows once per browser session (skippable, off for reduced motion, never hides content from search engines); hero slides up on load; sections reveal on scroll (Framer Motion); linked cards lift 4px; the hero phone floats gently. All respect "reduce motion".
+Motion: a splash screen shows each time a page is opened, 1.6 s on a full load and 1.1 s when moving between pages (skippable by any tap or key, off for reduced motion, never hides content from search engines); a fixed "Powered by MSDIGIMARK" button sits in the bottom-right corner of every page; hero slides up on load; sections reveal on scroll (Framer Motion); linked cards lift 4px; the hero phone floats gently. All respect "reduce motion".
 
 ## Conventions
 

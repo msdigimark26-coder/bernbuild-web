@@ -11,7 +11,7 @@ import { Logo } from "./Logo";
 export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     <footer className="bg-primary-dark text-white">
-      <Container className="py-14">
+      <Container className="pt-14 pb-24">
         <FooterContact lang={lang} t={t.contact} />
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>

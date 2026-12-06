@@ -70,7 +70,7 @@ export function CalculatorSearch({ t, english }: { t: Dictionary["calculators"];
       {civil.length > 0 && (
         <section aria-labelledby="civil-title" className="mb-12">
           <h2 id="civil-title" className="text-h3 font-bold">{t.civilTitle}</h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {disciplines.map((discipline) => {
               const items = civil.filter((c) => c.discipline === discipline);
               if (items.length === 0) return null;

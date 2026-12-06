@@ -9,7 +9,7 @@ export function FAQ({ items, title }: { items: Faq[]; title: string }) {
     <Section tone="surface">
       <JsonLd data={faqSchema(items)} />
       <SectionHeading title={title} />
-      <div className="mx-auto mt-10 max-w-3xl">
+      <div className="mx-auto mt-10 max-w-4xl">
         <FaqAccordion items={items} />
       </div>
     </Section>

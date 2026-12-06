@@ -39,7 +39,7 @@ export function PricingPage({ lang }: { lang: Locale }) {
       </Section>
       <Section>
         <SectionHeading title={p.compareTitle} />
-        <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-card border border-border">
+        <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-card border border-border">
           <table className="w-full table-fixed text-sm sm:text-base">
             <caption className="sr-only">{p.tableCaption}</caption>
             <thead className="bg-primary text-white">

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Analytics } from "@/components/shared/Analytics";
+import { FloatingPoweredBy } from "@/components/shared/FloatingPoweredBy";
 import { SplashScreen } from "@/components/shared/SplashScreen";
 import { getDictionary } from "@/dictionaries";
 import { poweredBy, siteConfig } from "@/lib/constants";
@@ -55,6 +56,7 @@ export function RootShell({ lang, children }: { lang: Locale; children: ReactNod
         <Navbar lang={lang} t={t} />
         <main id="main">{children}</main>
         <Footer lang={lang} t={t} />
+        <FloatingPoweredBy label={t.poweredBy.badge} name={t.poweredBy.badgeName} opensLabel={t.common.opensNewTab} />
         <Analytics />
       </body>
     </html>

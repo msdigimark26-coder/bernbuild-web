@@ -62,6 +62,8 @@ export const en = {
     template: "Powered by {name}",
     visit: "Visit {site}",
     aboutText: "BernBuild is powered by {name}. Visit their website to learn more.",
+    badge: "Powered by",
+    badgeName: "MSDIGIMARK",
   },
 
   home: {
@@ -121,7 +123,7 @@ export const en = {
     pricing: {
       eyebrow: "Pricing",
       title: "Start free, add Pro when you need backup",
-      description: "{pro} is an Android subscription.",
+      description: "{pro} is an Android subscription, and your first 3 months are free.",
       compare: "Compare Free and Pro",
     },
     faqTitle: "Frequently asked questions",
@@ -410,7 +412,7 @@ export const en = {
   pricing: {
     metaTitle: "Pricing — ₹49 Monthly or ₹499 Yearly | BernBuild",
     metaDescription:
-      "BernBuild has a free tier. BernBuild Pro on Android costs ₹49 per month or ₹499 per year and adds cloud backup, sync and the Document Library.",
+      "BernBuild has a free tier. Try BernBuild Pro free for the first 3 months, then ₹49 per month or ₹499 per year for cloud backup, sync and the Document Library.",
     eyebrow: "Pricing",
     title: "Simple, clear subscription pricing",
     description: "Use the free tier, or subscribe to {pro} on Android for cloud backup and your document library.",
@@ -426,6 +428,13 @@ export const en = {
     notIncluded: "Not included",
     bestValue: "Best value",
     getApp: "Get the app",
+    trial: {
+      eyebrow: "Launch offer",
+      title: "First 3 months FREE",
+      body: "Start {pro} free for your first 3 months. After that it is {monthly} per month or {yearly} per year. Cancel any time in Google Play before the free period ends and you will not be charged.",
+      ribbon: "3 months free",
+      then: "Free for 3 months, then",
+    },
     plans: {
       monthly: { name: "Pro Monthly", period: "per month", detail: "Billed every month. Renews automatically until cancelled." },
       yearly: {
@@ -723,7 +732,7 @@ export const en = {
           heading: "Subscriptions and payment",
           blocks: [
             {
-              p: "BernBuild Pro is offered on Android at ₹49 per month or ₹499 per year. It renews automatically until cancelled through Google Play. The price shown at checkout applies, including any taxes shown there. Refunds follow Google Play’s refund policy and any rights you have under law.",
+              p: "BernBuild Pro is offered on Android at ₹49 per month or ₹499 per year. New subscribers get the first 3 months free; if you do not cancel through Google Play before the free period ends, the subscription starts and is charged at the price shown. It renews automatically until cancelled through Google Play. The price shown at checkout applies, including any taxes shown there. Refunds follow Google Play’s refund policy and any rights you have under law.",
             },
           ],
         },

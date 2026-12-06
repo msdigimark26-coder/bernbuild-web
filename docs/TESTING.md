@@ -79,6 +79,10 @@ Built with `opennextjs-cloudflare build` (succeeds on Windows) and run in Cloudf
 
 Lighthouse (local, simulated mobile): English 96–100 performance; Tamil 84–97 across runs, because Tamil text needs about twice the layout work. Visible loading time is the same in both (about 0.9–1.0 s). Accessibility, best practices and SEO: 100.
 
+## Splash on every page, floating badge, 3 months free, wider layout — 6 December 2026
+
+157 browser checks passed: splash on load of home, features, about, pricing, terms and a Tamil page; splash on moving between pages, ends by itself, skippable, page scrolls afterwards, none with reduce motion; floating badge visible and fixed while scrolling on 6 pages at 1886/390/320px in light and dark; "First 3 months free" on home and pricing in both languages; no sideways scroll; no console errors; axe clean on home and pricing (light and dark). No clipped text on 18 pages at 320–1886px.
+
 ## Not tested
 
 - Real iPhone, Android or Safari/Firefox browsers.
@@ -104,6 +108,7 @@ Lighthouse (local, simulated mobile): English 96–100 performance; Tamil 84–9
 | Compass: shows north and bearing in degrees | Feature name only | Confirm what the app shows |
 | Site Map: locate a site, help the team reach it | Feature name only | Confirm what the map does (saving sites? sharing?) and whether it works offline |
 | Google Cloud Backup: projects, estimates, rates and PDFs; restore on a new phone | Earlier app screen (Google Drive backup) + feature name | Is it Google Drive or Google Cloud Storage run by BernBuild? Free or Pro? The privacy policy depends on the answer |
+| Pro: first 3 months free for new subscribers | Product owner (6 December) | Is the trial set up in Google Play for both plans? Does it apply only once per Google account? |
 | Tamil translation of the whole site | Written by the AI assistant | Review by a fluent Tamil speaker, especially the policy pages |
 | Roadmap ideas on `/about` | Roadmap PDF | Happy to publish these? |
 | Example uses, benefits, "Why" and "Problems it solves" copy | Written for this site | Read and approve. |
