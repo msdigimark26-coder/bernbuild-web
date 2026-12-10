@@ -14,5 +14,5 @@ export function legalMetadata(lang: Locale, key: LegalKey): Metadata {
 
 export function LegalDocPage({ lang, doc }: { lang: Locale; doc: LegalKey }) {
   const t = getDictionary(lang);
-  return <LegalPage doc={t.legal[doc]} path={paths[doc]} t={t} lang={lang} />;
+  return <LegalPage doc={t.legal[doc]} path={paths[doc]} t={t} lang={lang} showDraftNotice={doc !== "privacy"} />;
 }

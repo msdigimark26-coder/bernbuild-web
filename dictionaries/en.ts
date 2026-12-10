@@ -528,7 +528,7 @@ export const en = {
     metaDescription: "Ask a question, report a bug or send feedback about the BernBuild app.",
     eyebrow: "Contact",
     heroTitle: "Questions, bugs and feedback",
-    heroText: "Send us a message and we will get back to you by email.",
+    heroText: "Send us a message using the form or contact address below.",
     getInTouch: "Get in touch",
     getInTouchText: "Use the form, or write to us directly.",
     tips: [
@@ -536,11 +536,11 @@ export const en = {
       { title: "Feedback and ideas", text: "Tell us which calculator or tool you would like to see next." },
     ] as TitledText[],
     footerTitle: "Get in touch",
-    footerText: "Questions, bugs or ideas? Send us a message and we will get back to you by email.",
+    footerText: "Questions, bugs or ideas? Send us a message using the form.",
     openPage: "Open the contact page",
     form: {
       title: "Send us a message",
-      text: "Fill out the form below and we will reply by email.",
+      text: "Fill out the form below to send a message.",
       fields: {
         name: { label: "Name", placeholder: "Your full name" },
         email: { label: "Email", placeholder: "you@example.com" },
@@ -556,7 +556,7 @@ export const en = {
       },
       send: "Send Message",
       sending: "Sending…",
-      note: "Your message is delivered by Formspree and used only to reply to you.",
+      note: "Your message is sent through Formspree for handling.",
       success: "Thank you. Your message has been sent.",
       error: "We could not send your message. Please try again, or {link} at {email}.",
       emailUs: "email us",
@@ -575,6 +575,8 @@ export const en = {
 
   legal: {
     lastUpdated: "Last updated: {date}",
+    policyVersion: "Version {version}",
+    effectiveDate: "Effective date: {date}",
     updated: "1 December 2026",
     draftLabel: "Draft.",
     draftText: "This text is awaiting legal review and may change before launch.",
@@ -592,82 +594,108 @@ export const en = {
     courtsIndia: "Courts in India have jurisdiction",
     privacy: {
       metaTitle: "Privacy Policy | BernBuild",
-      metaDescription: "What personal data the BernBuild website and app handle, why, and your rights under Indian law.",
+      metaDescription: "How BernBuild handles personal data across its website and app, including Firebase, backups, sensors, analytics and account deletion.",
       title: "Privacy Policy",
+      version: "1.0",
+      effectiveDate: "11 December 2026",
       intro:
-        "This policy explains how the BernBuild website and Android app handle personal data. It is written with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 (DPDP Act) with the DPDP Rules, 2025 in mind. The main DPDP obligations take effect in phases, with most applying from 13 May 2027.",
+        "This policy explains how BernBuild handles personal data through the website and Android app. It describes the information used to provide app features, cloud services, support and account deletion. It is written with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 (DPDP Act) and DPDP Rules, 2025 in mind. The main DPDP obligations take effect in phases, with most applying from 13 May 2027.",
       sections: [
         {
-          heading: "Data we handle",
+          heading: "Information we handle",
           blocks: [
             {
               list: [
-                "Contact form and email: your name, email address, subject and message. Form messages are delivered by Formspree (formspree.io), a third-party form service.",
-                "App sign-in, if you choose it: your Google account name, email address and profile picture.",
-                "App content: calculations, projects, estimates, rates, floor plans, measurements, and site photos, videos and panoramas that you create.",
-                "Subscriptions: purchases are processed by Google Play. We do not receive your card or UPI details.",
-                "Technical data: our hosting provider may keep server logs such as IP address, browser type and time of request.",
+                "When you use a signed-in app account, Firebase Authentication supports Google Sign-In and email/password sign-in. Depending on your account and provider, Firebase may process your Firebase UID, display name, email address and profile picture.",
+                "Offline Guest Mode lets you use supported app features without signing in. Guest use is offline and does not provide a Firebase account identity; account-based cloud features require signing in. Guest data remains subject to the local-storage and deletion information below.",
+                "App content you create, such as calculations, project data, estimates, rates, plans, measurements, photos, videos and other site media.",
+                "Device registration tokens used by Firebase Cloud Messaging (FCM) to deliver app notifications.",
+                "Website contact form submissions, including your name, email address, subject and message. In-app support or bug reports may include a message, subject, feature, severity and optional email address.",
+                "Subscription and purchase information handled through Google Play. BernBuild does not receive your card or UPI payment details through this process.",
+                "Website technical information: the hosting provider may keep server logs such as your IP address, browser type and request time.",
               ],
             },
           ],
         },
         {
-          heading: "Why we use it",
+          heading: "How we use information",
           blocks: [
             {
-              p: "To provide the features you ask for, answer your messages, manage subscriptions, protect the service from misuse and meet legal duties. We do not sell your personal data.",
+              p: "We use information to provide app and website features, authenticate accounts, store or sync project data when you choose cloud features, send notifications, respond to support requests, manage subscriptions, enforce monthly cloud project quotas, prevent duplicate operations and safely retry interrupted cloud operations, protect the services and meet legal duties. We do not sell your personal data.",
             },
           ],
         },
         {
-          heading: "Consent and withdrawal",
+          heading: "Local data, cloud services and encryption",
           blocks: [
             {
-              p: "Where we rely on your consent, you give it by choosing to send a message, sign in, grant a device permission or turn on a cloud feature. You can withdraw it at any time by removing the permission, signing out or writing to us. Withdrawal does not affect what was done before it.",
+              p: "The app is designed for offline use. Local project JSON files are encrypted with AES-256-GCM. Applicable cloud-backup packages and vault payloads are also encrypted with AES-256-GCM. The local SQLite/Drift database is not separately encrypted; we do not claim that the entire local database is encrypted.",
+            },
+            {
+              p: "When you use cloud features, BernBuild uses Firebase Cloud Firestore, Firebase Storage and Firebase Cloud Functions to store or process eligible project and account data. Monthly cloud project quota records are maintained in `cloud_project_usage`. `cloud_project_idempotency` records support retry and idempotency tracking so repeated requests can be handled without duplicating an operation. These records support quota enforcement and reliable cloud operations.",
             },
           ],
         },
         {
-          heading: "Offline use and cloud features",
+          heading: "Sensors, camera, microphone and location",
           blocks: [
             {
-              p: "The app is offline-first: estimates, takeoff history and custom rates are saved on your device. If you use cloud backup or sync, the related data leaves your device to provide that feature, including to cloud storage linked to your Google account where you choose it. Currency conversion requests exchange rates from the Frankfurter service.",
+              p: "WalkPlan uses accelerometer, gyroscope and magnetometer readings. Digital Level and compass features use device sensor readings. Related measurements or project data may be saved or synced when you use app or cloud features. We do not claim that sensor readings are never transmitted.",
+            },
+            {
+              p: "Camera and, where a feature records sound, microphone access support the relevant measurement and site-media features. Location may be used for GPS tagging and map functionality when you grant permission. Mapbox SDK provides map functionality. Android controls these permissions, and you can change them in your device settings.",
             },
           ],
         },
         {
-          heading: "Camera, sensors, location and media",
+          heading: "Notifications, analytics and cookies",
           blocks: [
             {
-              p: "AR measurement uses the camera. The digital level, compass and walking measurement use the phone’s motion and magnetic sensors. Map features may use your location when you allow it. The site media library uses the photos and videos you capture or add. The app asks for permissions through Android, and you can change them in your phone settings.",
+              p: "Firebase Cloud Messaging uses an app registration token to deliver notifications. Firebase Analytics and Firebase In-App Messaging are app-level services and are disabled by default; they require the applicable in-app consent before use. These app services are separate from website analytics.",
+            },
+            {
+              p: "{analytics} This website setting describes website Google Analytics and cookies only; it does not describe analytics inside the Android app. Your light or dark website theme choice is saved only in your browser and is not sent to BernBuild.",
             },
           ],
         },
         {
-          heading: "Cookies and analytics",
-          blocks: [{ p: "{analytics} Your light or dark theme choice is saved only in your browser and is not sent to us." }],
-        },
-        {
-          heading: "Sharing",
+          heading: "Google Drive backups and currency exchange",
           blocks: [
             {
-              p: "We share data only with service providers that help run the website and app (such as hosting, Formspree for contact form messages, Google sign-in, Google cloud storage, Google Play and map services), or where the law or a lawful authority requires it. These providers may process data outside India, subject to applicable law.",
+              p: "If you choose to create or restore a Google Drive backup, the app requests restricted Google Drive `drive.file` access and performs the backup action under your control. Backup files use the `BuildMetric_Backup` folder name where applicable. Google Drive backups in your personal Drive are not automatically deleted when you delete your BernBuild account. Currency conversion requests obtain exchange-rate information from the Frankfurter service.",
             },
           ],
         },
         {
-          heading: "Links to other websites",
+          heading: "Support reports and service providers",
           blocks: [
             {
-              p: "This website links to the website of our partner, MS Digital Marketing (msdigimark.org). That site is run by them and has its own privacy practices. If you follow the link, the destination may receive the address of this website and standard browser information.",
+              p: "Website contact forms and in-app support or bug reports are processed by Formspree (formspree.io), a third-party service. In-app reports may contain the message, subject, feature, severity and optional email address you submit. Formspree handles these submissions separately from Firebase account deletion; deleting your BernBuild account does not automatically delete a Formspree submission. Formspree retention is governed by its own practices; we do not specify a retention period here.",
+            },
+            {
+              p: "We use service providers needed to operate the app and website, including Firebase, Google Sign-In, Google Drive, Google Play, Mapbox, Frankfurter, Formspree and our website host. They process information as needed to provide their services or where lawfully required, and may process it outside India subject to applicable law. This website also links to MS Digital Marketing (msdigimark.org), which operates under its own privacy practices.",
             },
           ],
         },
         {
-          heading: "Security and retention",
+          heading: "Account deletion",
           blocks: [
             {
-              p: "We use reasonable safeguards, including encrypted HTTPS connections on the live website and input checks. No method is completely secure. We keep personal data only as long as needed for the purpose above or as the law requires, then delete it.",
+              p: "You can start deletion in the app at Settings → Account & Profile → Delete Account, or use the [public account deletion portal](https://bernbuild-web.msdigimark26.workers.dev/delete-account). The flow requires authentication and reauthentication where applicable. The deletion backend removes the Firebase Authentication account and cleans up associated eligible Firestore project records and Firebase Storage objects; deletion status and recovery handling are provided by the backend.",
+            },
+            {
+              p: "Account deletion does not remotely erase local data on your device and does not automatically delete personal Google Drive backups. Billing and purchase records, entitlement records (including `audit_entitlements`), audit records and support tickets (including `support_tickets`) may be anonymized or retained where needed for operational, security or legal purposes. Formspree support and bug-report submissions are handled separately and are not automatically deleted through Firebase account deletion.",
+            },
+          ],
+        },
+        {
+          heading: "Consent, security and retention",
+          blocks: [
+            {
+              p: "You control optional app and cloud features, device permissions and whether to submit a support report. You can withdraw device permissions in Android settings and stop using optional services; withdrawal does not undo processing that has already occurred. We use reasonable safeguards, including HTTPS and input checks on the website and encryption for the specific files and payloads described above. No method is completely secure.",
+            },
+            {
+              p: "Information is retained only as needed for the relevant service, operational, security or legal purpose. Some purchase, entitlement, audit or support records may be retained or anonymized as described above. Formspree and other third parties have separate retention practices. We do not state a fixed retention period where one has not been verified.",
             },
           ],
         },
@@ -697,7 +725,8 @@ export const en = {
             },
           ],
         },
-        { heading: "Changes", blocks: [{ p: "We may update this policy. The date at the top shows the latest version." }] },
+        { heading: "Links to other websites", blocks: [{ p: "If you follow an external link, the destination may receive the address of this website and standard browser information. The destination's own privacy practices apply." }] },
+        { heading: "Changes", blocks: [{ p: "We may update this policy. The version and effective date above identify this version." }] },
       ],
     } as LegalDoc,
     terms: {

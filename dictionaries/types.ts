@@ -12,6 +12,8 @@ export interface LegalDoc {
   title: string;
   intro: string;
   sections: LegalSection[];
+  version?: string;
+  effectiveDate?: string;
 }
 
 export interface FeatureText {
