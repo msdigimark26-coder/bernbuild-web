@@ -643,6 +643,9 @@ export const en = {
               p: "WalkPlan uses accelerometer, gyroscope and magnetometer readings. Digital Level and compass features use device sensor readings. Related measurements or project data may be saved or synced when you use app or cloud features. We do not claim that sensor readings are never transmitted.",
             },
             {
+              p: "BuildMetric SiteSense is a construction field-orientation feature that provides compass-style direction and bearing information. It uses the Flutter `sensors_plus` and `geolocator` packages, with permission handling through `permission_handler`; supporting logic includes bearing calculations and magnetic-declination handling.",
+            },
+            {
               p: "Camera and, where a feature records sound, microphone access support the relevant measurement and site-media features. Location may be used for GPS tagging and map functionality when you grant permission. Mapbox SDK provides map functionality. Android controls these permissions, and you can change them in your device settings.",
             },
           ],
