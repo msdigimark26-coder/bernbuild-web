@@ -640,13 +640,16 @@ export const en = {
           heading: "Sensors, camera, microphone and location",
           blocks: [
             {
-              p: "WalkPlan uses accelerometer, gyroscope and magnetometer readings. Digital Level and compass features use device sensor readings. Related measurements or project data may be saved or synced when you use app or cloud features. We do not claim that sensor readings are never transmitted.",
+              p: "WalkPlan uses accelerometer, gyroscope and magnetometer readings. Digital Level and compass features use device sensor readings. Related measurements or project data may be saved or synced when you use app or cloud features; this should not be read as a blanket statement that raw sensor readings from these other features are never transmitted.",
             },
             {
-              p: "BuildMetric SiteSense is a construction field-orientation feature that provides compass-style direction and bearing information. It uses the Flutter `sensors_plus` and `geolocator` packages, with permission handling through `permission_handler`; supporting logic includes bearing calculations and magnetic-declination handling.",
+              p: "BuildMetric SiteSense is a construction field-orientation feature that provides compass-style direction and bearing information. In the audited implementation, compass/magnetometer, accelerometer and gyroscope readings are processed on-device. Raw sensor streams are not transmitted to BernBuild servers. Saved SiteSense readings are stored locally using AES-256-GCM encryption and are not synced to Firebase or Firestore. GPS coordinates are requested on demand in the foreground for location-dependent features. Magnetic-declination calculations use an offline model or manual override, or return unavailable; SiteSense does not call an external geomagnetic API. Physical-device runtime behavior has not been independently verified.",
             },
             {
-              p: "Camera and, where a feature records sound, microphone access support the relevant measurement and site-media features. Location may be used for GPS tagging and map functionality when you grant permission. Mapbox SDK provides map functionality. Android controls these permissions, and you can change them in your device settings.",
+              p: "When you open SiteSense Map View, the app requests map tiles from the OpenStreetMap tile server at `tile.openstreetmap.org`. The tile requests disclose the requested tile coordinates, your device IP address and the app User-Agent to that server. These map-tile network requests are separate from SiteSense sensor readings.",
+            },
+            {
+              p: "Camera and, where a feature records sound, microphone access support the relevant measurement and site-media features. Location may be used for GPS tagging and map functionality. Other map functionality is provided by the Mapbox SDK. Android controls app permissions; you can review or change them in your device settings.",
             },
           ],
         },
@@ -676,7 +679,7 @@ export const en = {
               p: "Website contact forms and in-app support or bug reports are processed by Formspree (formspree.io), a third-party service. In-app reports may contain the message, subject, feature, severity and optional email address you submit. Formspree handles these submissions separately from Firebase account deletion; deleting your BernBuild account does not automatically delete a Formspree submission. Formspree retention is governed by its own practices; we do not specify a retention period here.",
             },
             {
-              p: "We use service providers needed to operate the app and website, including Firebase, Google Sign-In, Google Drive, Google Play, Mapbox, Frankfurter, Formspree and our website host. They process information as needed to provide their services or where lawfully required, and may process it outside India subject to applicable law. This website also links to MS Digital Marketing (msdigimark.org), which operates under its own privacy practices.",
+              p: "We use service providers needed to operate the app and website, including Firebase, Google Sign-In, Google Drive, Google Play, Mapbox, OpenStreetMap tile services, Frankfurter, Formspree and our website host. They process information as needed to provide their services or where lawfully required, and may process it outside India subject to applicable law. This website also links to MS Digital Marketing (msdigimark.org), which operates under its own privacy practices.",
             },
           ],
         },
