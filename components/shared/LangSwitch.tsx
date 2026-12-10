@@ -6,13 +6,11 @@ import { usePathname } from "next/navigation";
 import { localePath, splitLocale, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Links to the corresponding page in the other language, or its home page if unavailable. */
+/** Links to the same page in the other language. */
 export function LangSwitch({ lang, label, shortLabel, ariaLabel, className }: { lang: Locale; label: string; shortLabel: string; ariaLabel: string; className?: string }) {
   const pathname = usePathname();
   const other: Locale = lang === "en" ? "ta" : "en";
-  const currentPath = splitLocale(pathname ?? "/").path;
-  const destinationPath = currentPath === "/privacy" && other === "ta" ? "/" : currentPath;
-  const href = localePath(other, destinationPath);
+  const href = localePath(other, splitLocale(pathname ?? "/").path);
 
   return (
     <Link

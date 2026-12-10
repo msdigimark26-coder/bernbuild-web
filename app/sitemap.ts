@@ -7,18 +7,12 @@ const paths = ["/", "/features", "/calculators", "/pricing", "/about", "/contact
 /** Lists available localized routes and their language alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
-  return paths.flatMap((path) => {
-    const availableLocales = path === "/privacy" ? (["en"] as const) : locales;
-    return availableLocales.map((lang) => ({
+  return paths.flatMap((path) =>
+    locales.map((lang) => ({
       url: url(localePath(lang, path)),
       changeFrequency: "monthly" as const,
       priority: path === "/" ? 1 : 0.7,
-      alternates: {
-        languages:
-          path === "/privacy"
-            ? { en: url(localePath("en", path)) }
-            : { en: url(localePath("en", path)), ta: url(localePath("ta", path)) },
-      },
-    }));
-  });
+      alternates: { languages: { en: url(localePath("en", path)), ta: url(localePath("ta", path)) } },
+    })),
+  );
 }

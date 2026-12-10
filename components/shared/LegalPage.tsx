@@ -33,7 +33,7 @@ export function LegalPage({
     { label: l.policyNames.privacy, path: "/privacy" },
     { label: l.policyNames.terms, path: "/terms" },
     { label: l.policyNames.contentRights, path: "/content-rights" },
-  ].filter((policy) => lang !== "ta" || policy.path !== "/privacy");
+  ];
 
   return (
     <Container className="max-w-3xl py-14 sm:py-20">

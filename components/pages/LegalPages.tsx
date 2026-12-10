@@ -9,17 +9,7 @@ const paths: Record<LegalKey, string> = { privacy: "/privacy", terms: "/terms", 
 
 export function legalMetadata(lang: Locale, key: LegalKey): Metadata {
   const doc = getDictionary(lang).legal[key];
-  const metadata = pageMetadata({ lang, title: doc.metaTitle, description: doc.metaDescription, path: paths[key] });
-  if (lang === "en" && key === "privacy") {
-    return {
-      ...metadata,
-      alternates: {
-        canonical: paths[key],
-        languages: { en: paths[key], "x-default": paths[key] },
-      },
-    };
-  }
-  return metadata;
+  return pageMetadata({ lang, title: doc.metaTitle, description: doc.metaDescription, path: paths[key] });
 }
 
 export function LegalDocPage({ lang, doc }: { lang: Locale; doc: LegalKey }) {
