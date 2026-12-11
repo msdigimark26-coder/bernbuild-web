@@ -577,7 +577,7 @@ export const en = {
     lastUpdated: "Last updated: {date}",
     policyVersion: "Version {version}",
     effectiveDate: "Effective date: {date}",
-    updated: "11 December 2026",
+    updated: "1 December 2026",
     draftLabel: "Draft.",
     draftText: "This text is awaiting legal review and may change before launch.",
     translationNote: "",
