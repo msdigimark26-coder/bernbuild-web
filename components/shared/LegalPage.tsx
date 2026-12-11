@@ -40,7 +40,7 @@ export function LegalPage({
       <h1 className="text-h1 font-bold">{doc.title}</h1>
       <p className="mt-3 text-sm text-muted">
         {doc.version && doc.effectiveDate
-          ? `${fmt(l.policyVersion, { version: doc.version })} · ${fmt(l.effectiveDate, { date: doc.effectiveDate })}`
+          ? `${fmt(l.policyVersion, { version: doc.version })} · ${fmt(l.effectiveDate, { date: doc.effectiveDate })} · ${fmt(l.lastUpdated, { date: doc.updated ?? doc.effectiveDate })}`
           : fmt(l.lastUpdated, { date: l.updated })}
       </p>
       {showDraftNotice && (

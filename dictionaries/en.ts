@@ -577,7 +577,7 @@ export const en = {
     lastUpdated: "Last updated: {date}",
     policyVersion: "Version {version}",
     effectiveDate: "Effective date: {date}",
-    updated: "1 December 2026",
+    updated: "11 December 2026",
     draftLabel: "Draft.",
     draftText: "This text is awaiting legal review and may change before launch.",
     translationNote: "",
@@ -598,6 +598,7 @@ export const en = {
       title: "Privacy Policy",
       version: "1.0",
       effectiveDate: "11 December 2026",
+      updated: "11 December 2026",
       intro:
         "This policy explains how BernBuild handles personal data through the website and Android app. It describes the information used to provide app features, cloud services, support and account deletion. It is written with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 (DPDP Act) and DPDP Rules, 2025 in mind. The main DPDP obligations take effect in phases, with most applying from 13 May 2027.",
       sections: [
@@ -629,10 +630,10 @@ export const en = {
           heading: "Local data, cloud services and encryption",
           blocks: [
             {
-              p: "The app is designed for offline use. Local project JSON files are encrypted with AES-256-GCM. Applicable cloud-backup packages and vault payloads are also encrypted with AES-256-GCM. The local SQLite/Drift database is not separately encrypted; we do not claim that the entire local database is encrypted.",
+              p: "The app is designed for offline use. Applicable local JSON records, including saved SiteSense readings, are encrypted with AES-256-GCM. Applicable cloud backups and vault payloads are also encrypted with AES-256-GCM. The SQLite/Drift database is not separately encrypted and remains within the app sandbox; we do not claim that the entire local database is encrypted.",
             },
             {
-              p: "When you use cloud features, BernBuild uses Firebase Cloud Firestore, Firebase Storage and Firebase Cloud Functions to store or process eligible project and account data. Monthly cloud project quota records are maintained in `cloud_project_usage`. `cloud_project_idempotency` records support retry and idempotency tracking so repeated requests can be handled without duplicating an operation. These records support quota enforcement and reliable cloud operations.",
+              p: "When you choose optional cloud features, BernBuild uses Firebase Cloud Firestore, Firebase Storage and Firebase Cloud Functions to store or process eligible project and account data. Server-side monthly project-quota and idempotency records support quota enforcement, safe retries and handling repeated requests without duplicating an operation.",
             },
           ],
         },
@@ -649,7 +650,7 @@ export const en = {
               p: "SiteSense Map View uses `flutter_map` to request raster map tiles from OpenStreetMap at `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. When a tile is requested, OpenStreetMap receives the requested tile coordinates (`z`, `x` and `y`), your device IP address and the app's User-Agent. This describes tile requests and does not assert that GPS coordinates are sent to OpenStreetMap. These map-tile network requests are separate from SiteSense sensor readings.",
             },
             {
-              p: "Camera and, where a feature records sound, microphone access support the relevant measurement and site-media features. Location may be used for GPS tagging and map functionality. Other map functionality is provided by the Mapbox SDK. Android controls app permissions; you can review or change them in your device settings.",
+              p: "The app requests camera access for site photos and video, and microphone access when recording site video with audio. Foreground location is requested on demand for GPS tagging and other location-dependent features. SiteSense Map View uses OpenStreetMap tiles as described above; other map functionality is provided by the Mapbox SDK. Android controls app permissions; you can review or change them in your device settings.",
             },
           ],
         },
@@ -668,7 +669,7 @@ export const en = {
           heading: "Google Drive backups and currency exchange",
           blocks: [
             {
-              p: "If you choose to create or restore a Google Drive backup, the app requests restricted Google Drive `drive.file` access and performs the backup action under your control. Backup files use the `BuildMetric_Backup` folder name where applicable. Google Drive backups in your personal Drive are not automatically deleted when you delete your BernBuild account. Currency conversion requests obtain exchange-rate information from the Frankfurter service.",
+              p: "If you choose to create or restore a Google Drive backup, the app requests the Google OAuth `drive.file` scope and uses access you authorize for that backup. Backup files use the `BuildMetric_Backup` folder name where applicable. Personal backups in your Google Drive are not automatically deleted when you delete your BernBuild account. Currency conversion requests obtain exchange-rate information from the Frankfurter service.",
             },
           ],
         },
@@ -687,10 +688,10 @@ export const en = {
           heading: "Account deletion",
           blocks: [
             {
-              p: "You can start deletion in the app at Settings → Account & Profile → Delete Account, or use the [public account deletion portal](https://bernbuild-web.msdigimark26.workers.dev/delete-account). The flow requires authentication and reauthentication where applicable. The deletion backend removes the Firebase Authentication account and cleans up associated eligible Firestore project records and Firebase Storage objects; deletion status and recovery handling are provided by the backend.",
+              p: "You can start deletion in the app at Settings → Account & Profile → Delete Account, or use the [public account deletion portal](https://bernbuild-web.msdigimark26.workers.dev/delete-account). The flow requires authentication and reauthentication where applicable. The deletion process removes the Firebase Authentication account and cleans up associated eligible Firestore project data and Firebase Storage objects. Requests may be paused when an ownership transfer or administrative/legal review is required; information subject to that review is not promised to be deleted immediately.",
             },
             {
-              p: "Account deletion does not remotely erase local data on your device and does not automatically delete personal Google Drive backups. Billing and purchase records, entitlement records (including `audit_entitlements`), audit records and support tickets (including `support_tickets`) may be anonymized or retained where needed for operational, security or legal purposes. Formspree support and bug-report submissions are handled separately and are not automatically deleted through Firebase account deletion.",
+              p: "Account deletion does not remotely erase local data on your device and does not automatically delete personal Google Drive backups. Some billing and purchase, entitlement, security/audit and support records may be retained or anonymized where needed for legal, security or operational purposes. Formspree support and bug-report submissions are handled separately and are not automatically deleted through BernBuild account deletion.",
             },
           ],
         },
@@ -701,7 +702,7 @@ export const en = {
               p: "You control optional app and cloud features, device permissions and whether to submit a support report. You can withdraw device permissions in Android settings and stop using optional services; withdrawal does not undo processing that has already occurred. We use reasonable safeguards, including HTTPS and input checks on the website and encryption for the specific files and payloads described above. No method is completely secure.",
             },
             {
-              p: "Information is retained only as needed for the relevant service, operational, security or legal purpose. Some purchase, entitlement, audit or support records may be retained or anonymized as described above. Formspree and other third parties have separate retention practices. We do not state a fixed retention period where one has not been verified.",
+              p: "Information is retained only as needed for the relevant service, operational, security or legal purpose. Some billing, entitlement, security/audit or support records may be retained or anonymized as described above. Deletion may be paused while ownership-transfer or administrative review is completed. Formspree and other third parties have separate retention practices. We do not state a fixed retention period where one has not been verified.",
             },
           ],
         },
