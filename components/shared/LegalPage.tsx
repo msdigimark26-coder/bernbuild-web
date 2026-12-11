@@ -71,7 +71,7 @@ export function LegalPage({
                   ))}
                 </ul>
               ) : (
-                <p key={j}>{richText(block.p, lang, values)}</p>
+                <p key={j} className="break-words">{richText(block.p, lang, values)}</p>
               ),
             )}
           </div>
