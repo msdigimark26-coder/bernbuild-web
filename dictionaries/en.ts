@@ -738,82 +738,186 @@ export const en = {
     } as LegalDoc,
     terms: {
       metaTitle: "Terms & Conditions | BernBuild",
-      metaDescription: "Terms for using the BernBuild website and Android app, including subscriptions, estimates and governing law.",
+      metaDescription: "Terms for using the BernBuild website and Android app, including accounts, project data, subscriptions and planning tools.",
       title: "Terms & Conditions",
+      version: "1.0",
+      effectiveDate: "12 December 2026",
+      updated: "12 December 2026",
       intro:
-        "These terms apply when you use the BernBuild website or Android app. By using them you agree to these terms. If you do not agree, please do not use the service.",
+        "These Terms govern your access to and use of the BernBuild website, Android app and features made available through them (the Services). By visiting, creating an account, using a feature or purchasing a plan, you agree to these Terms. If you do not agree, do not use the Services. Google Play purchase terms may also apply to Android subscriptions. Nothing in these Terms removes a right that cannot be waived under applicable law.",
       sections: [
         {
-          heading: "Who may use the service",
+          heading: "Meaning of key terms",
           blocks: [
             {
-              p: "You must be able to form a binding contract under the Indian Contract Act, 1872. A person under 18 may use the service only under the supervision and consent of a parent or lawful guardian.",
+              p: "BernBuild means the website and Android application bearing that name. Services means those products and the features made available through them. User Content means the projects, calculations, estimates, plans, measurements, files and media you create, enter, upload or store using the Services. Google Play means the Google Play Store and its related billing services.",
             },
           ],
         },
         {
-          heading: "Licence",
+          heading: "Eligibility and guardian consent",
           blocks: [
             {
-              p: "We give you a personal, limited, non-exclusive and non-transferable licence to use the app and website for lawful purposes. You do not acquire ownership of the software or our content.",
+              p: "The Services are intended for adults. You must be legally capable of accepting these Terms under the Indian Contract Act, 1872 and other applicable law. A person under 18 may use the Services only where permitted by law and with verifiable consent from a parent or lawful guardian. The parent or guardian should review and supervise that use.",
             },
           ],
         },
         {
-          heading: "Estimates and calculations",
-          blocks: [{ p: "{estimates} You are responsible for checking results before ordering materials, quoting or building." }],
-        },
-        { heading: "Measurements and floor plans", blocks: [{ p: "{sensors}" }, { p: "{compass}" }, { p: "{walkPlan}" }] },
-        {
-          heading: "Subscriptions and payment",
+          heading: "Accounts and Guest Mode",
           blocks: [
             {
-              p: "BernBuild Pro is offered on Android at ₹49 per month or ₹499 per year. New subscribers get the first 3 months free; if you do not cancel through Google Play before the free period ends, the subscription starts and is charged at the price shown. It renews automatically until cancelled through Google Play. The price shown at checkout applies, including any taxes shown there. Refunds follow Google Play’s refund policy and any rights you have under law.",
+              p: "Where sign-in is offered, Firebase Authentication supports Google Sign-In and email/password authentication. Keep your account information accurate, protect your sign-in credentials and tell us if you suspect unauthorised use. You are responsible for activity through your account, subject to applicable law.",
+            },
+            {
+              p: "Offline Guest Mode allows supported features to be used without signing in. Guest use does not create a Firebase account identity and is limited to features available offline. Account-based cloud features require sign-in and may require an internet connection.",
             },
           ],
         },
         {
-          heading: "Acceptable use",
+          heading: "Your responsibilities and acceptable use",
           blocks: [
             {
               list: [
-                "Do not break any law, including the Information Technology Act, 2000.",
-                "Do not try to gain unauthorised access, introduce malicious code or disrupt the service.",
-                "Do not copy, resell or reverse engineer the software except where the law allows it.",
-                "Do not record or store people, places or documents without the permission you need.",
+                "Use the Services lawfully and provide information and content you have the right to use.",
+                "Do not attempt unauthorised access, interfere with or disrupt the Services, or introduce malicious code.",
+                "Do not misuse, copy, resell, redistribute or reverse engineer the Services except where applicable law permits.",
+                "Do not use the Services to infringe another person's rights or to create, store or share unlawful or harmful content.",
+                "Obtain permissions required to photograph, record, upload or store people, property, documents or other third-party material.",
+                "Review outputs and keep independent copies of records that are important to you.",
               ],
             },
           ],
         },
         {
-          heading: "Your content",
-          blocks: [{ p: "Your projects, estimates, plans and media remain yours. See the [Content Rights Policy](/content-rights)." }],
-        },
-        {
-          heading: "Availability and changes",
-          blocks: [
-            { p: "We may change, suspend or discontinue features. Offline features depend on your device; keep your own copies of important records." },
-          ],
-        },
-        {
-          heading: "Liability",
+          heading: "Licence and intellectual property",
           blocks: [
             {
-              p: "To the extent the law permits, the service is provided as is, and we are not liable for indirect or consequential loss, or for loss caused by relying on an estimate or measurement without checking it. Nothing here limits any right or liability that cannot be limited, including your rights under the Consumer Protection Act, 2019.",
+              p: "Subject to these Terms, we grant you a limited, non-exclusive, non-transferable and revocable licence to access and use the Services for their intended personal or internal business purposes. This licence does not transfer ownership of the software, design, text, graphics, trade marks or other BernBuild or third-party material. The [Content Rights Policy](/content-rights) explains permitted use in more detail. Nothing here restricts an exception or right that applicable law provides.",
             },
           ],
         },
         {
-          heading: "Ending use",
+          heading: "Your projects, content and media",
           blocks: [
             {
-              p: "You may stop using the service at any time. We may suspend access if you seriously or repeatedly break these terms. Uninstalling the app does not cancel a subscription.",
+              p: "You retain the rights you hold in your User Content. To provide a feature you choose, you allow BernBuild to host, store, copy, transmit, back up and process that content only as reasonably necessary to operate that feature, including optional cloud backup or sync when you use it. This permission does not transfer ownership or allow unrelated use. You confirm that you have the rights and permissions needed for content you add, including permissions from people shown and property owners where required.",
+            },
+            {
+              p: "Cloud features do not mean that every item on your device is uploaded or synchronised. The [Privacy Policy](/privacy) explains local storage, optional cloud processing, retention and deletion.",
             },
           ],
         },
         {
-          heading: "Governing law",
-          blocks: [{ p: "These terms are governed by the laws of India. {courts}, without affecting your right to approach a consumer commission." }],
+          heading: "Calculations, estimates and planning tools",
+          blocks: [
+            {
+              p: "{estimates} Check inputs, units, site conditions and outputs before relying on them. WalkPlan drawings are conceptual and are not certified architectural or structural drawings. The Services do not guarantee structural safety, regulatory approval, code compliance, construction accuracy or a particular project result.",
+            },
+          ],
+        },
+        {
+          heading: "Sensors, SiteSense, location and maps",
+          blocks: [
+            {
+              p: "{sensors} {compass} SiteSense, WalkPlan, Digital Level, compass and map features depend on your device, its sensors, permissions, surroundings and, where applicable, third-party map services. Treat readings and map information as aids only. Verify important measurements, bearings and site decisions with suitable calibrated equipment and a qualified professional. The [Privacy Policy](/privacy) describes the app's sensor, location and map-data handling; these Terms make no additional claim about sensor data transmission.",
+            },
+          ],
+        },
+        {
+          heading: "Offline use, cloud features and backups",
+          blocks: [
+            {
+              p: "Some features are designed to work offline and depend on your device and available local data. Optional cloud backup, sync and other account features may require sign-in, an internet connection and an eligible plan. Only supported content is handled by each feature; do not assume all device data is synchronised. Cloud features may be subject to plan limits, quotas, maintenance or third-party availability. Keep your own copies of important information. The [Privacy Policy](/privacy) explains storage, encryption and retention.",
+            },
+          ],
+        },
+        {
+          heading: "Plans, payments, renewals and cancellation",
+          blocks: [
+            {
+              p: "Paid plans, if offered, are purchased through Google Play. Review the price, billing period, trial or offer eligibility, renewal terms and taxes shown by Google Play before confirming a purchase; those purchase details may vary by plan, account, location or time. Where a plan is set to renew automatically, it renews as shown at purchase until cancelled through Google Play. Follow Google Play's cancellation instructions before the displayed renewal date to avoid a later renewal charge. Uninstalling the app or deleting a BernBuild account does not cancel a Google Play subscription. Refund requests are handled under Google Play's policy and any rights available under applicable law.",
+            },
+          ],
+        },
+        {
+          heading: "Third-party services and links",
+          blocks: [
+            {
+              p: "Some features rely on third-party services, which may have their own terms, availability and privacy practices. The [Privacy Policy](/privacy) identifies relevant providers and describes related data handling. External links lead to services outside BernBuild's control; review the destination's terms and notices before using them. Nothing in this section limits rights or remedies that applicable law provides.",
+            },
+          ],
+        },
+        {
+          heading: "Service availability and changes",
+          blocks: [
+            {
+              p: "We may maintain, update, change, suspend or discontinue a feature where reasonably necessary, subject to applicable law. The Services may be unavailable because of maintenance, connectivity, device limitations or third-party outages. Offline features depend on your device and local data. We do not promise uninterrupted availability or that every feature will remain available indefinitely.",
+            },
+          ],
+        },
+        {
+          heading: "Suspension and ending use",
+          blocks: [
+            {
+              p: "You may stop using the Services at any time. Where reasonably necessary to protect users or the Services, address suspected misuse or comply with law, we may restrict or suspend access, subject to applicable law and any notice or process required by it. You may stop using a paid plan, but cancellation and renewal are managed separately through Google Play. Ending use does not remove rights or obligations that accrued before it.",
+            },
+          ],
+        },
+        {
+          heading: "Account deletion",
+          blocks: [
+            {
+              p: "You can start account deletion in the app at Settings → Account & Profile → Delete Account or through the [account deletion portal](/delete-account). Deletion and any retained records are handled as described in the [Privacy Policy](/privacy). Deleting an account does not remotely erase local device data, automatically delete personal Google Drive backups, or automatically cancel a Google Play subscription. Some records may be retained or anonymised where permitted or required by law.",
+            },
+          ],
+        },
+        {
+          heading: "Privacy and personal information",
+          blocks: [
+            {
+              p: "The [Privacy Policy](/privacy) explains how personal information is handled through the website and app, including local storage, optional cloud features, third-party providers, retention and account deletion. These Terms do not state that all data is cloud-synchronised and do not replace the Privacy Policy or applicable data-protection law.",
+            },
+          ],
+        },
+        {
+          heading: "Disclaimers",
+          blocks: [
+            {
+              p: "To the extent permitted by law, the Services and their outputs are provided on an as-available basis. They are tools to support planning and do not replace professional engineering, surveying, architectural, legal or other qualified advice. You must independently assess whether a feature or output is suitable for your project. Nothing in these Terms excludes a warranty or right that cannot lawfully be excluded.",
+            },
+          ],
+        },
+        {
+          heading: "Limitation of liability",
+          blocks: [
+            {
+              p: "To the extent permitted by applicable law, we are not liable for indirect or consequential loss, or for loss resulting from reliance on an unchecked estimate, measurement, sensor reading, map or third-party service. This does not exclude or limit liability, consumer rights or remedies that cannot lawfully be excluded or limited, including applicable rights under the Consumer Protection Act, 2019.",
+            },
+          ],
+        },
+        {
+          heading: "Changes to these Terms",
+          blocks: [
+            {
+              p: "We may revise these Terms. The version, effective date and last-updated date shown above identify this revision. Where required by law, we will provide notice of a change. A change does not remove rights or remedies that have already accrued or that cannot be waived.",
+            },
+          ],
+        },
+        {
+          heading: "Complaints and contact",
+          blocks: [
+            {
+              p: "Use the contact details shown below to ask a question or raise a complaint. Include enough information for the issue to be identified. Where grievance-officer details are displayed, you may use them for a grievance. This process does not restrict any right to approach a competent authority or forum under applicable law.",
+            },
+          ],
+        },
+        {
+          heading: "Governing law and disputes",
+          blocks: [
+            {
+              p: "These Terms are governed by the laws of India, subject to mandatory legal protections. Any dispute is subject to the competent courts or forums under applicable law. Nothing here excludes access to a consumer commission or another forum where the law permits or requires it. These Terms do not designate an exclusive city or require arbitration.",
+            },
+          ],
         },
       ],
     } as LegalDoc,

@@ -24,4 +24,13 @@ describe("rich policy links", () => {
       expect(internalLink.props.href).toBe("/ta/privacy");
     }
   });
+
+  it("localizes the account deletion link", () => {
+    const internalLink = richText("[account deletion portal](/delete-account)", "ta", {})[1];
+
+    expect(isValidElement<{ href: string }>(internalLink)).toBe(true);
+    if (isValidElement<{ href: string }>(internalLink)) {
+      expect(internalLink.props.href).toBe("/ta/delete-account");
+    }
+  });
 });

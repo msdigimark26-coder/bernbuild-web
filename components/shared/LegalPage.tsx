@@ -29,6 +29,14 @@ export function LegalPage({
     compass: t.disclaimers.compass,
     walkPlan: t.disclaimers.walkPlan,
   };
+  const updatedDate = doc.updated ?? doc.effectiveDate;
+  const metadata = doc.version
+    ? [
+        fmt(l.policyVersion, { version: doc.version }),
+        ...(doc.effectiveDate ? [fmt(l.effectiveDate, { date: doc.effectiveDate })] : []),
+        ...(updatedDate ? [fmt(l.lastUpdated, { date: updatedDate })] : []),
+      ].join(" · ")
+    : fmt(l.lastUpdated, { date: doc.updated ?? l.updated });
   const policies = [
     { label: l.policyNames.privacy, path: "/privacy" },
     { label: l.policyNames.terms, path: "/terms" },
@@ -38,11 +46,7 @@ export function LegalPage({
   return (
     <Container className="max-w-3xl py-14 sm:py-20">
       <h1 className="text-h1 font-bold">{doc.title}</h1>
-      <p className="mt-3 text-sm text-muted">
-        {doc.version && doc.effectiveDate
-          ? `${fmt(l.policyVersion, { version: doc.version })} · ${fmt(l.effectiveDate, { date: doc.effectiveDate })} · ${fmt(l.lastUpdated, { date: doc.updated ?? doc.effectiveDate })}`
-          : fmt(l.lastUpdated, { date: l.updated })}
-      </p>
+      <p className="mt-3 text-sm text-muted">{metadata}</p>
       {showDraftNotice && (
         <p className="mt-4 rounded-button border border-accent p-4 text-sm">
           <strong>{l.draftLabel}</strong> {l.draftText}
