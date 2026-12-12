@@ -18,5 +18,10 @@
   // Resizes next/image pictures. Remove this and set images.unoptimized in next.config.ts to avoid it.
   "images": {
     "binding": "IMAGES"
+  },
+  "previews": {
+    "images": {
+      "binding": "IMAGES"
+    }
   }
 }

@@ -528,7 +528,7 @@ export const en = {
     metaDescription: "Ask a question, report a bug or send feedback about the BernBuild app.",
     eyebrow: "Contact",
     heroTitle: "Questions, bugs and feedback",
-    heroText: "Send us a message and we will get back to you by email.",
+    heroText: "Send us a message using the form or contact address below.",
     getInTouch: "Get in touch",
     getInTouchText: "Use the form, or write to us directly.",
     tips: [
@@ -536,11 +536,11 @@ export const en = {
       { title: "Feedback and ideas", text: "Tell us which calculator or tool you would like to see next." },
     ] as TitledText[],
     footerTitle: "Get in touch",
-    footerText: "Questions, bugs or ideas? Send us a message and we will get back to you by email.",
+    footerText: "Questions, bugs or ideas? Send us a message using the form.",
     openPage: "Open the contact page",
     form: {
       title: "Send us a message",
-      text: "Fill out the form below and we will reply by email.",
+      text: "Fill out the form below to send a message.",
       fields: {
         name: { label: "Name", placeholder: "Your full name" },
         email: { label: "Email", placeholder: "you@example.com" },
@@ -556,7 +556,7 @@ export const en = {
       },
       send: "Send Message",
       sending: "Sending…",
-      note: "Your message is delivered by Formspree and used only to reply to you.",
+      note: "Your message is sent through Formspree for handling.",
       success: "Thank you. Your message has been sent.",
       error: "We could not send your message. Please try again, or {link} at {email}.",
       emailUs: "email us",
@@ -575,6 +575,8 @@ export const en = {
 
   legal: {
     lastUpdated: "Last updated: {date}",
+    policyVersion: "Version {version}",
+    effectiveDate: "Effective date: {date}",
     updated: "1 December 2026",
     draftLabel: "Draft.",
     draftText: "This text is awaiting legal review and may change before launch.",
@@ -592,82 +594,115 @@ export const en = {
     courtsIndia: "Courts in India have jurisdiction",
     privacy: {
       metaTitle: "Privacy Policy | BernBuild",
-      metaDescription: "What personal data the BernBuild website and app handle, why, and your rights under Indian law.",
+      metaDescription: "How BernBuild handles personal data across its website and app, including Firebase, backups, sensors, analytics and account deletion.",
       title: "Privacy Policy",
+      version: "1.0",
+      effectiveDate: "11 December 2026",
+      updated: "11 December 2026",
       intro:
-        "This policy explains how the BernBuild website and Android app handle personal data. It is written with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 (DPDP Act) with the DPDP Rules, 2025 in mind. The main DPDP obligations take effect in phases, with most applying from 13 May 2027.",
+        "This policy explains how BernBuild handles personal data through the website and Android app. It describes the information used to provide app features, cloud services, support and account deletion. It is written with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 (DPDP Act) and DPDP Rules, 2025 in mind. The main DPDP obligations take effect in phases, with most applying from 13 May 2027.",
       sections: [
         {
-          heading: "Data we handle",
+          heading: "Information we handle",
           blocks: [
             {
               list: [
-                "Contact form and email: your name, email address, subject and message. Form messages are delivered by Formspree (formspree.io), a third-party form service.",
-                "App sign-in, if you choose it: your Google account name, email address and profile picture.",
-                "App content: calculations, projects, estimates, rates, floor plans, measurements, and site photos, videos and panoramas that you create.",
-                "Subscriptions: purchases are processed by Google Play. We do not receive your card or UPI details.",
-                "Technical data: our hosting provider may keep server logs such as IP address, browser type and time of request.",
+                "When you use a signed-in app account, Firebase Authentication supports Google Sign-In and email/password sign-in. Depending on your account and provider, Firebase may process your Firebase UID, display name, email address and profile picture.",
+                "Offline Guest Mode lets you use supported app features without signing in. Guest use is offline and does not provide a Firebase account identity; account-based cloud features require signing in. Guest data remains subject to the local-storage and deletion information below.",
+                "App content you create, such as calculations, project data, estimates, rates, plans, measurements, photos, videos and other site media.",
+                "Device registration tokens used by Firebase Cloud Messaging (FCM) to deliver app notifications.",
+                "Website contact form submissions, including your name, email address, subject and message. In-app support or bug reports may include a message, subject, feature, severity and optional email address.",
+                "Subscription and purchase information handled through Google Play. BernBuild does not receive your card or UPI payment details through this process.",
+                "Website technical information: the hosting provider may keep server logs such as your IP address, browser type and request time.",
               ],
             },
           ],
         },
         {
-          heading: "Why we use it",
+          heading: "How we use information",
           blocks: [
             {
-              p: "To provide the features you ask for, answer your messages, manage subscriptions, protect the service from misuse and meet legal duties. We do not sell your personal data.",
+              p: "We use information to provide app and website features, authenticate accounts, store or sync project data when you choose cloud features, send notifications, respond to support requests, manage subscriptions, enforce monthly cloud project quotas, prevent duplicate operations and safely retry interrupted cloud operations, protect the services and meet legal duties. We do not sell your personal data.",
             },
           ],
         },
         {
-          heading: "Consent and withdrawal",
+          heading: "Local data, cloud services and encryption",
           blocks: [
             {
-              p: "Where we rely on your consent, you give it by choosing to send a message, sign in, grant a device permission or turn on a cloud feature. You can withdraw it at any time by removing the permission, signing out or writing to us. Withdrawal does not affect what was done before it.",
+              p: "The app is designed for offline use. Applicable local JSON records, including saved SiteSense readings, are encrypted with AES-256-GCM. Applicable cloud backups and vault payloads are also encrypted with AES-256-GCM. The SQLite/Drift database is not separately encrypted and remains within the app sandbox; we do not claim that the entire local database is encrypted.",
+            },
+            {
+              p: "When you choose optional cloud features, BernBuild uses Firebase Cloud Firestore, Firebase Storage and Firebase Cloud Functions to store or process eligible project and account data. Server-side monthly project-quota and idempotency records support quota enforcement, safe retries and handling repeated requests without duplicating an operation.",
             },
           ],
         },
         {
-          heading: "Offline use and cloud features",
+          heading: "Sensors, camera, microphone and location",
           blocks: [
             {
-              p: "The app is offline-first: estimates, takeoff history and custom rates are saved on your device. If you use cloud backup or sync, the related data leaves your device to provide that feature, including to cloud storage linked to your Google account where you choose it. Currency conversion requests exchange rates from the Frankfurter service.",
+              p: "WalkPlan uses accelerometer, gyroscope and magnetometer readings. Digital Level and compass features use device sensor readings. Related measurements or project data may be saved or synced when you use app or cloud features; this should not be read as a blanket statement that raw sensor readings from these other features are never transmitted.",
+            },
+            {
+              p: "BuildMetric SiteSense is a construction field-orientation feature that provides compass-style direction and bearing information. In the audited implementation, compass/magnetometer, accelerometer and gyroscope readings and magnetic-declination calculations are processed on-device. Raw sensor streams are not transmitted to BernBuild servers. Saved SiteSense readings are stored locally using AES-256-GCM encryption and are not synced to Firebase or Firestore. GPS coordinates are requested on demand in the foreground only for location-dependent features. Magnetic-declination calculations use an offline model or manual override, or return unavailable; SiteSense does not call an external geomagnetic API. Physical-device runtime behavior has not been independently verified.",
+            },
+            {
+              p: "SiteSense Map View uses `flutter_map` to request raster map tiles from OpenStreetMap at `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. When a tile is requested, OpenStreetMap receives the requested tile coordinates (`z`, `x` and `y`), your device IP address and the app's User-Agent. This describes tile requests and does not assert that GPS coordinates are sent to OpenStreetMap. These map-tile network requests are separate from SiteSense sensor readings.",
+            },
+            {
+              p: "The app requests camera access for site photos and video, and microphone access when recording site video with audio. Foreground location is requested on demand for GPS tagging and other location-dependent features. SiteSense Map View uses OpenStreetMap tiles as described above; other map functionality is provided by the Mapbox SDK. Android controls app permissions; you can review or change them in your device settings.",
             },
           ],
         },
         {
-          heading: "Camera, sensors, location and media",
+          heading: "Notifications, analytics and cookies",
           blocks: [
             {
-              p: "AR measurement uses the camera. The digital level, compass and walking measurement use the phone’s motion and magnetic sensors. Map features may use your location when you allow it. The site media library uses the photos and videos you capture or add. The app asks for permissions through Android, and you can change them in your phone settings.",
+              p: "Firebase Cloud Messaging uses an app registration token to deliver notifications. Firebase Analytics and Firebase In-App Messaging are app-level services and are disabled by default; they require the applicable in-app consent before use. These app services are separate from website analytics.",
+            },
+            {
+              p: "{analytics} This website setting describes website Google Analytics and cookies only; it does not describe analytics inside the Android app. Your light or dark website theme choice is saved only in your browser and is not sent to BernBuild.",
             },
           ],
         },
         {
-          heading: "Cookies and analytics",
-          blocks: [{ p: "{analytics} Your light or dark theme choice is saved only in your browser and is not sent to us." }],
-        },
-        {
-          heading: "Sharing",
+          heading: "Google Drive backups and currency exchange",
           blocks: [
             {
-              p: "We share data only with service providers that help run the website and app (such as hosting, Formspree for contact form messages, Google sign-in, Google cloud storage, Google Play and map services), or where the law or a lawful authority requires it. These providers may process data outside India, subject to applicable law.",
+              p: "If you choose to create or restore a Google Drive backup, the app requests the Google OAuth `drive.file` scope and uses access you authorize for that backup. Backup files use the `BuildMetric_Backup` folder name where applicable. Personal backups in your Google Drive are not automatically deleted when you delete your BernBuild account. Currency conversion requests obtain exchange-rate information from the Frankfurter service.",
             },
           ],
         },
         {
-          heading: "Links to other websites",
+          heading: "Support reports and service providers",
           blocks: [
             {
-              p: "This website links to the website of our partner, MS Digital Marketing (msdigimark.org). That site is run by them and has its own privacy practices. If you follow the link, the destination may receive the address of this website and standard browser information.",
+              p: "Website contact forms and in-app support or bug reports are processed by Formspree (formspree.io), a third-party service. In-app reports may contain the message, subject, feature, severity and optional email address you submit. Formspree handles these submissions separately from Firebase account deletion; deleting your BernBuild account does not automatically delete a Formspree submission. Formspree retention is governed by its own practices; we do not specify a retention period here.",
+            },
+            {
+              p: "We use service providers needed to operate the app and website, including Firebase, Google Sign-In, Google Drive, Google Play, Mapbox, OpenStreetMap tile services, Frankfurter, Formspree and our website host. They process information as needed to provide their services or where lawfully required, and may process it outside India subject to applicable law. This website also links to MS Digital Marketing (msdigimark.org), which operates under its own privacy practices.",
             },
           ],
         },
         {
-          heading: "Security and retention",
+          heading: "Account deletion",
           blocks: [
             {
-              p: "We use reasonable safeguards, including encrypted HTTPS connections on the live website and input checks. No method is completely secure. We keep personal data only as long as needed for the purpose above or as the law requires, then delete it.",
+              p: "You can start deletion in the app at Settings → Account & Profile → Delete Account, or use the [public account deletion portal](https://bernbuild-web.msdigimark26.workers.dev/delete-account). The flow requires authentication and reauthentication where applicable. The deletion process removes the Firebase Authentication account and cleans up associated eligible Firestore project data and Firebase Storage objects. Requests may be paused when an ownership transfer or administrative/legal review is required; information subject to that review is not promised to be deleted immediately.",
+            },
+            {
+              p: "Account deletion does not remotely erase local data on your device and does not automatically delete personal Google Drive backups. Some billing and purchase, entitlement, security/audit and support records may be retained or anonymized where needed for legal, security or operational purposes. Formspree support and bug-report submissions are handled separately and are not automatically deleted through BernBuild account deletion.",
+            },
+          ],
+        },
+        {
+          heading: "Consent, security and retention",
+          blocks: [
+            {
+              p: "You control optional app and cloud features, device permissions and whether to submit a support report. You can withdraw device permissions in Android settings and stop using optional services; withdrawal does not undo processing that has already occurred. We use reasonable safeguards, including HTTPS and input checks on the website and encryption for the specific files and payloads described above. No method is completely secure.",
+            },
+            {
+              p: "Information is retained only as needed for the relevant service, operational, security or legal purpose. Some billing, entitlement, security/audit or support records may be retained or anonymized as described above. Deletion may be paused while ownership-transfer or administrative review is completed. Formspree and other third parties have separate retention practices. We do not state a fixed retention period where one has not been verified.",
             },
           ],
         },
@@ -697,87 +732,192 @@ export const en = {
             },
           ],
         },
-        { heading: "Changes", blocks: [{ p: "We may update this policy. The date at the top shows the latest version." }] },
+        { heading: "Links to other websites", blocks: [{ p: "If you follow an external link, the destination may receive the address of this website and standard browser information. The destination's own privacy practices apply." }] },
+        { heading: "Changes", blocks: [{ p: "We may update this policy. The version and effective date above identify this version." }] },
       ],
     } as LegalDoc,
     terms: {
       metaTitle: "Terms & Conditions | BernBuild",
-      metaDescription: "Terms for using the BernBuild website and Android app, including subscriptions, estimates and governing law.",
+      metaDescription: "Terms for using the BernBuild website and Android app, including accounts, project data, subscriptions and planning tools.",
       title: "Terms & Conditions",
+      version: "1.0",
+      effectiveDate: "12 December 2026",
+      updated: "12 December 2026",
       intro:
-        "These terms apply when you use the BernBuild website or Android app. By using them you agree to these terms. If you do not agree, please do not use the service.",
+        "These Terms govern your access to and use of the BernBuild website, Android app and features made available through them (the Services). By visiting, creating an account, using a feature or purchasing a plan, you agree to these Terms. If you do not agree, do not use the Services. Google Play purchase terms may also apply to Android subscriptions. Nothing in these Terms removes a right that cannot be waived under applicable law.",
       sections: [
         {
-          heading: "Who may use the service",
+          heading: "Meaning of key terms",
           blocks: [
             {
-              p: "You must be able to form a binding contract under the Indian Contract Act, 1872. A person under 18 may use the service only under the supervision and consent of a parent or lawful guardian.",
+              p: "BernBuild means the website and Android application bearing that name. Services means those products and the features made available through them. User Content means the projects, calculations, estimates, plans, measurements, files and media you create, enter, upload or store using the Services. Google Play means the Google Play Store and its related billing services.",
             },
           ],
         },
         {
-          heading: "Licence",
+          heading: "Eligibility and guardian consent",
           blocks: [
             {
-              p: "We give you a personal, limited, non-exclusive and non-transferable licence to use the app and website for lawful purposes. You do not acquire ownership of the software or our content.",
+              p: "The Services are intended for adults. You must be legally capable of accepting these Terms under the Indian Contract Act, 1872 and other applicable law. A person under 18 may use the Services only where permitted by law and with verifiable consent from a parent or lawful guardian. The parent or guardian should review and supervise that use.",
             },
           ],
         },
         {
-          heading: "Estimates and calculations",
-          blocks: [{ p: "{estimates} You are responsible for checking results before ordering materials, quoting or building." }],
-        },
-        { heading: "Measurements and floor plans", blocks: [{ p: "{sensors}" }, { p: "{compass}" }, { p: "{walkPlan}" }] },
-        {
-          heading: "Subscriptions and payment",
+          heading: "Accounts and Guest Mode",
           blocks: [
             {
-              p: "BernBuild Pro is offered on Android at ₹49 per month or ₹499 per year. New subscribers get the first 3 months free; if you do not cancel through Google Play before the free period ends, the subscription starts and is charged at the price shown. It renews automatically until cancelled through Google Play. The price shown at checkout applies, including any taxes shown there. Refunds follow Google Play’s refund policy and any rights you have under law.",
+              p: "Where sign-in is offered, Firebase Authentication supports Google Sign-In and email/password authentication. Keep your account information accurate, protect your sign-in credentials and tell us if you suspect unauthorised use. You are responsible for activity through your account, subject to applicable law.",
+            },
+            {
+              p: "Offline Guest Mode allows supported features to be used without signing in. Guest use does not create a Firebase account identity and is limited to features available offline. Account-based cloud features require sign-in and may require an internet connection.",
             },
           ],
         },
         {
-          heading: "Acceptable use",
+          heading: "Your responsibilities and acceptable use",
           blocks: [
             {
               list: [
-                "Do not break any law, including the Information Technology Act, 2000.",
-                "Do not try to gain unauthorised access, introduce malicious code or disrupt the service.",
-                "Do not copy, resell or reverse engineer the software except where the law allows it.",
-                "Do not record or store people, places or documents without the permission you need.",
+                "Use the Services lawfully and provide information and content you have the right to use.",
+                "Do not attempt unauthorised access, interfere with or disrupt the Services, or introduce malicious code.",
+                "Do not misuse, copy, resell, redistribute or reverse engineer the Services except where applicable law permits.",
+                "Do not use the Services to infringe another person's rights or to create, store or share unlawful or harmful content.",
+                "Obtain permissions required to photograph, record, upload or store people, property, documents or other third-party material.",
+                "Review outputs and keep independent copies of records that are important to you.",
               ],
             },
           ],
         },
         {
-          heading: "Your content",
-          blocks: [{ p: "Your projects, estimates, plans and media remain yours. See the [Content Rights Policy](/content-rights)." }],
-        },
-        {
-          heading: "Availability and changes",
-          blocks: [
-            { p: "We may change, suspend or discontinue features. Offline features depend on your device; keep your own copies of important records." },
-          ],
-        },
-        {
-          heading: "Liability",
+          heading: "Licence and intellectual property",
           blocks: [
             {
-              p: "To the extent the law permits, the service is provided as is, and we are not liable for indirect or consequential loss, or for loss caused by relying on an estimate or measurement without checking it. Nothing here limits any right or liability that cannot be limited, including your rights under the Consumer Protection Act, 2019.",
+              p: "Subject to these Terms, we grant you a limited, non-exclusive, non-transferable and revocable licence to access and use the Services for their intended personal or internal business purposes. This licence does not transfer ownership of the software, design, text, graphics, trade marks or other BernBuild or third-party material. The [Content Rights Policy](/content-rights) explains permitted use in more detail. Nothing here restricts an exception or right that applicable law provides.",
             },
           ],
         },
         {
-          heading: "Ending use",
+          heading: "Your projects, content and media",
           blocks: [
             {
-              p: "You may stop using the service at any time. We may suspend access if you seriously or repeatedly break these terms. Uninstalling the app does not cancel a subscription.",
+              p: "You retain the rights you hold in your User Content. To provide a feature you choose, you allow BernBuild to host, store, copy, transmit, back up and process that content only as reasonably necessary to operate that feature, including optional cloud backup or sync when you use it. This permission does not transfer ownership or allow unrelated use. You confirm that you have the rights and permissions needed for content you add, including permissions from people shown and property owners where required.",
+            },
+            {
+              p: "Cloud features do not mean that every item on your device is uploaded or synchronised. The [Privacy Policy](/privacy) explains local storage, optional cloud processing, retention and deletion.",
             },
           ],
         },
         {
-          heading: "Governing law",
-          blocks: [{ p: "These terms are governed by the laws of India. {courts}, without affecting your right to approach a consumer commission." }],
+          heading: "Calculations, estimates and planning tools",
+          blocks: [
+            {
+              p: "{estimates} Check inputs, units, site conditions and outputs before relying on them. WalkPlan drawings are conceptual and are not certified architectural or structural drawings. The Services do not guarantee structural safety, regulatory approval, code compliance, construction accuracy or a particular project result.",
+            },
+          ],
+        },
+        {
+          heading: "Sensors, SiteSense, location and maps",
+          blocks: [
+            {
+              p: "{sensors} {compass} SiteSense, WalkPlan, Digital Level, compass and map features depend on your device, its sensors, permissions, surroundings and, where applicable, third-party map services. Treat readings and map information as aids only. Verify important measurements, bearings and site decisions with suitable calibrated equipment and a qualified professional. The [Privacy Policy](/privacy) describes the app's sensor, location and map-data handling; these Terms make no additional claim about sensor data transmission.",
+            },
+          ],
+        },
+        {
+          heading: "Offline use, cloud features and backups",
+          blocks: [
+            {
+              p: "Some features are designed to work offline and depend on your device and available local data. Optional cloud backup, sync and other account features may require sign-in, an internet connection and an eligible plan. Only supported content is handled by each feature; do not assume all device data is synchronised. Cloud features may be subject to plan limits, quotas, maintenance or third-party availability. Keep your own copies of important information. The [Privacy Policy](/privacy) explains storage, encryption and retention.",
+            },
+          ],
+        },
+        {
+          heading: "Plans, payments, renewals and cancellation",
+          blocks: [
+            {
+              p: "Paid plans, if offered, are purchased through Google Play. Review the price, billing period, trial or offer eligibility, renewal terms and taxes shown by Google Play before confirming a purchase; those purchase details may vary by plan, account, location or time. Where a plan is set to renew automatically, it renews as shown at purchase until cancelled through Google Play. Follow Google Play's cancellation instructions before the displayed renewal date to avoid a later renewal charge. Uninstalling the app or deleting a BernBuild account does not cancel a Google Play subscription. Refund requests are handled under Google Play's policy and any rights available under applicable law.",
+            },
+          ],
+        },
+        {
+          heading: "Third-party services and links",
+          blocks: [
+            {
+              p: "Some features rely on third-party services, which may have their own terms, availability and privacy practices. The [Privacy Policy](/privacy) identifies relevant providers and describes related data handling. External links lead to services outside BernBuild's control; review the destination's terms and notices before using them. Nothing in this section limits rights or remedies that applicable law provides.",
+            },
+          ],
+        },
+        {
+          heading: "Service availability and changes",
+          blocks: [
+            {
+              p: "We may maintain, update, change, suspend or discontinue a feature where reasonably necessary, subject to applicable law. The Services may be unavailable because of maintenance, connectivity, device limitations or third-party outages. Offline features depend on your device and local data. We do not promise uninterrupted availability or that every feature will remain available indefinitely.",
+            },
+          ],
+        },
+        {
+          heading: "Suspension and ending use",
+          blocks: [
+            {
+              p: "You may stop using the Services at any time. Where reasonably necessary to protect users or the Services, address suspected misuse or comply with law, we may restrict or suspend access, subject to applicable law and any notice or process required by it. You may stop using a paid plan, but cancellation and renewal are managed separately through Google Play. Ending use does not remove rights or obligations that accrued before it.",
+            },
+          ],
+        },
+        {
+          heading: "Account deletion",
+          blocks: [
+            {
+              p: "You can start account deletion in the app at Settings → Account & Profile → Delete Account or through the [account deletion portal](/delete-account). Deletion and any retained records are handled as described in the [Privacy Policy](/privacy). Deleting an account does not remotely erase local device data, automatically delete personal Google Drive backups, or automatically cancel a Google Play subscription. Some records may be retained or anonymised where permitted or required by law.",
+            },
+          ],
+        },
+        {
+          heading: "Privacy and personal information",
+          blocks: [
+            {
+              p: "The [Privacy Policy](/privacy) explains how personal information is handled through the website and app, including local storage, optional cloud features, third-party providers, retention and account deletion. These Terms do not state that all data is cloud-synchronised and do not replace the Privacy Policy or applicable data-protection law.",
+            },
+          ],
+        },
+        {
+          heading: "Disclaimers",
+          blocks: [
+            {
+              p: "To the extent permitted by law, the Services and their outputs are provided on an as-available basis. They are tools to support planning and do not replace professional engineering, surveying, architectural, legal or other qualified advice. You must independently assess whether a feature or output is suitable for your project. Nothing in these Terms excludes a warranty or right that cannot lawfully be excluded.",
+            },
+          ],
+        },
+        {
+          heading: "Limitation of liability",
+          blocks: [
+            {
+              p: "To the extent permitted by applicable law, we are not liable for indirect or consequential loss, or for loss resulting from reliance on an unchecked estimate, measurement, sensor reading, map or third-party service. This does not exclude or limit liability, consumer rights or remedies that cannot lawfully be excluded or limited, including applicable rights under the Consumer Protection Act, 2019.",
+            },
+          ],
+        },
+        {
+          heading: "Changes to these Terms",
+          blocks: [
+            {
+              p: "We may revise these Terms. The version, effective date and last-updated date shown above identify this revision. Where required by law, we will provide notice of a change. A change does not remove rights or remedies that have already accrued or that cannot be waived.",
+            },
+          ],
+        },
+        {
+          heading: "Complaints and contact",
+          blocks: [
+            {
+              p: "Use the contact details shown below to ask a question or raise a complaint. Include enough information for the issue to be identified. Where grievance-officer details are displayed, you may use them for a grievance. This process does not restrict any right to approach a competent authority or forum under applicable law.",
+            },
+          ],
+        },
+        {
+          heading: "Governing law and disputes",
+          blocks: [
+            {
+              p: "These Terms are governed by the laws of India, subject to mandatory legal protections. Any dispute is subject to the competent courts or forums under applicable law. Nothing here excludes access to a consumer commission or another forum where the law permits or requires it. These Terms do not designate an exclusive city or require arbitration.",
+            },
+          ],
         },
       ],
     } as LegalDoc,

@@ -4,7 +4,7 @@ import { localePath, locales } from "@/lib/i18n";
 
 const paths = ["/", "/features", "/calculators", "/pricing", "/about", "/contact", "/privacy", "/terms", "/content-rights"];
 
-/** Every page in English and Tamil, each listing the other as its language alternate. */
+/** Lists available localized routes and their language alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
   return paths.flatMap((path) =>

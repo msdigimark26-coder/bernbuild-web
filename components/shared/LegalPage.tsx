@@ -6,7 +6,19 @@ import { fmt, localePath, type Locale } from "@/lib/i18n";
 import { richText } from "@/lib/rich";
 import { Container } from "./Section";
 
-export function LegalPage({ doc, path, t, lang }: { doc: LegalDoc; path: string; t: Dictionary; lang: Locale }) {
+export function LegalPage({
+  doc,
+  path,
+  t,
+  lang,
+  showDraftNotice = true,
+}: {
+  doc: LegalDoc;
+  path: string;
+  t: Dictionary;
+  lang: Locale;
+  showDraftNotice?: boolean;
+}) {
   const l = t.legal;
   const values = {
     email: siteConfig.supportEmail,
@@ -17,6 +29,14 @@ export function LegalPage({ doc, path, t, lang }: { doc: LegalDoc; path: string;
     compass: t.disclaimers.compass,
     walkPlan: t.disclaimers.walkPlan,
   };
+  const updatedDate = doc.updated ?? doc.effectiveDate;
+  const metadata = doc.version
+    ? [
+        fmt(l.policyVersion, { version: doc.version }),
+        ...(doc.effectiveDate ? [fmt(l.effectiveDate, { date: doc.effectiveDate })] : []),
+        ...(updatedDate ? [fmt(l.lastUpdated, { date: updatedDate })] : []),
+      ].join(" · ")
+    : fmt(l.lastUpdated, { date: doc.updated ?? l.updated });
   const policies = [
     { label: l.policyNames.privacy, path: "/privacy" },
     { label: l.policyNames.terms, path: "/terms" },
@@ -26,10 +46,12 @@ export function LegalPage({ doc, path, t, lang }: { doc: LegalDoc; path: string;
   return (
     <Container className="max-w-3xl py-14 sm:py-20">
       <h1 className="text-h1 font-bold">{doc.title}</h1>
-      <p className="mt-3 text-sm text-muted">{fmt(l.lastUpdated, { date: l.updated })}</p>
-      <p className="mt-4 rounded-button border border-accent p-4 text-sm">
-        <strong>{l.draftLabel}</strong> {l.draftText}
-      </p>
+      <p className="mt-3 text-sm text-muted">{metadata}</p>
+      {showDraftNotice && (
+        <p className="mt-4 rounded-button border border-accent p-4 text-sm">
+          <strong>{l.draftLabel}</strong> {l.draftText}
+        </p>
+      )}
       {l.translationNote && (
         <p className="mt-3 rounded-button bg-surface p-4 text-sm text-muted">
           {l.translationNote}{" "}
@@ -53,7 +75,7 @@ export function LegalPage({ doc, path, t, lang }: { doc: LegalDoc; path: string;
                   ))}
                 </ul>
               ) : (
-                <p key={j}>{richText(block.p, lang, values)}</p>
+                <p key={j} className="break-words">{richText(block.p, lang, values)}</p>
               ),
             )}
           </div>

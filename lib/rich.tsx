@@ -16,8 +16,9 @@ export function richText(text: string, lang: Locale, values: Record<string, stri
   return filled.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (!link) return <Fragment key={i}>{part}</Fragment>;
+    const href = /^https:\/\//i.test(link[2]!) ? link[2]! : localePath(lang, link[2]!);
     return (
-      <Link key={i} href={localePath(lang, link[2]!)} className="text-brand underline">
+      <Link key={i} href={href} className="text-brand underline">
         {link[1]}
       </Link>
     );
