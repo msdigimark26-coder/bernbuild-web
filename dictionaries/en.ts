@@ -923,6 +923,7 @@ export const en = {
     } as LegalDoc,
     contentRights: {
       metaTitle: "Content Rights Policy | BernBuild",
+      updated: "12 December 2026",
       metaDescription: "Ownership of BernBuild content and your content, permitted use and copyright complaints under Indian law.",
       title: "Content Rights Policy",
       intro:
