@@ -40,6 +40,7 @@ export function footerNav(lang: Locale, t: Dictionary): { title: string; items: 
         { label: t.footer.privacy, href: p("/privacy") },
         { label: t.footer.terms, href: p("/terms") },
         { label: t.footer.contentRights, href: p("/content-rights") },
+        { label: t.footer.deleteAccount, href: p("/delete-account") },
       ],
     },
   ];
