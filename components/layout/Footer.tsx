@@ -10,8 +10,10 @@ import { Logo } from "./Logo";
 
 export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
-    <footer className="bg-primary-dark text-white">
-      <Container className="pt-14 pb-24">
+    <footer className="relative overflow-hidden bg-primary-dark text-white">
+      <span aria-hidden className="pointer-events-none absolute -top-40 right-[-10rem] size-[30rem] rounded-full bg-mint/10 blur-3xl" />
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-accent/60 to-transparent" />
+      <Container className="relative pt-20 pb-28">
         <FooterContact lang={lang} t={t.contact} />
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
@@ -32,11 +34,11 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
           </div>
           {footerNav(lang, t).map((group) => (
             <nav key={group.title} aria-label={group.title}>
-              <p className="text-sm font-semibold uppercase tracking-wider text-white/65">{group.title}</p>
+              <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-accent-soft">{group.title}</p>
               <ul className="mt-3">
                 {group.items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="inline-flex min-h-11 items-center text-white/85 hover:text-white hover:underline">{item.label}</Link>
+                    <Link href={item.href} className="group inline-flex min-h-11 items-center gap-1.5 text-white/80 transition-colors hover:text-white"><span aria-hidden className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-3" />{item.label}</Link>
                   </li>
                 ))}
               </ul>

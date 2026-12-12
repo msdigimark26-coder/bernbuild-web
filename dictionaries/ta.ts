@@ -54,6 +54,7 @@ export const ta: Dictionary = {
     newBadge: "புதியது",
     benefits: "பயன்கள்",
     useCases: "பயன்படுத்தும் இடங்கள்",
+    backToTop: "மேலே செல்",
   },
 
   disclaimers,

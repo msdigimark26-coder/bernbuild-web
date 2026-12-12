@@ -17,7 +17,7 @@ export function LangSwitch({ lang, label, shortLabel, ariaLabel, className }: { 
       href={href}
       hrefLang={other}
       lang={other}
-      className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-button border border-border px-3 text-sm font-semibold text-foreground hover:bg-surface", className)}
+      className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-sm font-semibold text-foreground transition-[transform,background-color,border-color] duration-200 hover:border-brand/40 hover:bg-surface active:scale-95", className)}
     >
       <Languages aria-hidden className="size-4 shrink-0" />
       {/* Short label on very narrow phones so the logo keeps its space.

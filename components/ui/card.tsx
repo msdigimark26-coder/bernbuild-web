@@ -2,5 +2,5 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-card border border-border bg-background p-6 shadow-card", className)} {...props} />;
+  return <div className={cn("rounded-card border border-border bg-background p-6 shadow-card sm:p-7", className)} {...props} />;
 }

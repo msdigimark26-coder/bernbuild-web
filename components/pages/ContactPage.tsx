@@ -29,16 +29,16 @@ export async function ContactPage({ lang, searchParams }: { lang: Locale; search
           <div>
             <h2 className="text-h3 font-bold">{c.getInTouch}</h2>
             <p className="mt-3 text-muted">{c.getInTouchText}</p>
-            <a href={`mailto:${siteConfig.supportEmail}`} className="mt-5 inline-flex min-h-11 items-center gap-3 font-medium text-brand">
-              <span className="grid size-11 place-items-center rounded-button bg-primary text-white"><Mail aria-hidden className="size-5" /></span>
+            <a href={`mailto:${siteConfig.supportEmail}`} className="group mt-6 inline-flex min-h-11 items-center gap-3 font-medium text-brand">
+              <span className="icon-tile size-12 transition-transform group-hover:scale-110"><Mail aria-hidden className="size-5" /></span>
               <span className="break-all underline underline-offset-4">{siteConfig.supportEmail}</span>
             </a>
-            <ul className="mt-8 space-y-6">
+            <ul className="mt-10 grid gap-4">
               {c.tips.map((tip, i) => {
                 const Icon = tipIcons[i] ?? MessageSquareText;
                 return (
-                  <li key={tip.title} className="flex gap-4">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-button bg-primary-light text-brand"><Icon aria-hidden className="size-5" /></span>
+                  <li key={tip.title} className="card-lift flex gap-4 rounded-card border border-border bg-background p-5 shadow-card">
+                    <span className="icon-tile-soft size-11 shrink-0"><Icon aria-hidden className="size-5" /></span>
                     <div>
                       <h3 className="font-semibold">{tip.title}</h3>
                       <p className="mt-1 text-muted">{tip.text}</p>
@@ -48,7 +48,7 @@ export async function ContactPage({ lang, searchParams }: { lang: Locale; search
               })}
             </ul>
           </div>
-          <div className="rounded-hero border border-white/10 bg-primary-dark p-6 text-white shadow-raised sm:p-10">
+          <div className="bg-hero relative overflow-hidden rounded-hero p-6 text-white shadow-raised ring-1 ring-white/10 sm:p-10">
             <h2 className="text-h3 font-bold">{c.form.title}</h2>
             <p className="mt-2 mb-8 text-white/75">{c.form.text}</p>
             <ContactForm t={c.form} defaultSubject={defaultSubject} />

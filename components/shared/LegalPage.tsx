@@ -45,8 +45,8 @@ export function LegalPage({
 
   return (
     <Container className="max-w-3xl py-14 sm:py-20">
-      <h1 className="text-h1 font-bold">{doc.title}</h1>
-      <p className="mt-3 text-sm text-muted">{metadata}</p>
+      <h1 className="text-h1 font-extrabold text-balance">{doc.title}</h1>
+      <p className="chip mt-5 border border-border bg-surface text-muted">{metadata}</p>
       {showDraftNotice && (
         <p className="mt-4 rounded-button border border-accent p-4 text-sm">
           <strong>{l.draftLabel}</strong> {l.draftText}
@@ -60,13 +60,14 @@ export function LegalPage({
           </Link>
         </p>
       )}
-      <p className="mt-6 text-muted">{doc.intro}</p>
+      <p className="mt-8 border-l-4 border-accent pl-5 text-lg leading-relaxed text-muted">{doc.intro}</p>
       {doc.sections.map((section, i) => (
-        <section key={section.heading} className="mt-10">
-          <h2 className="text-h3 font-bold">
-            {i + 1}. {section.heading}
+        <section key={section.heading} className="mt-12 scroll-mt-28">
+          <h2 className="text-h3 flex items-baseline gap-3 font-bold">
+            <span className="grid size-9 shrink-0 translate-y-1 place-items-center rounded-full bg-primary-light text-sm font-extrabold text-brand">{i + 1}.</span>
+            <span>{section.heading}</span>
           </h2>
-          <div className="mt-3 space-y-3 text-muted">
+          <div className="mt-4 space-y-3 pl-12 leading-relaxed text-muted">
             {section.blocks.map((block, j) =>
               "list" in block ? (
                 <ul key={j} className="list-disc space-y-1.5 pl-5">
@@ -81,7 +82,7 @@ export function LegalPage({
           </div>
         </section>
       ))}
-      <section className="mt-10 rounded-card border border-border bg-surface p-6">
+      <section className="bg-wash mt-14 rounded-card border border-border bg-surface p-7 shadow-card">
         <h2 className="text-h3 font-bold">{l.contactTitle}</h2>
         <div className="mt-3 space-y-1 text-muted">
           {legal.name && <p>{legal.name}</p>}
@@ -94,9 +95,9 @@ export function LegalPage({
           <p>{l.grievanceHint}</p>
         </div>
       </section>
-      <nav aria-label={l.otherPolicies} className="mt-8 flex flex-wrap gap-x-6">
+      <nav aria-label={l.otherPolicies} className="mt-8 flex flex-wrap gap-3">
         {policies.map((p) => (
-          <Link key={p.path} href={localePath(lang, p.path)} className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4">
+          <Link key={p.path} href={localePath(lang, p.path)} className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 font-medium text-brand transition-[transform,background-color,border-color] duration-200 hover:border-brand/40 hover:bg-primary-light active:scale-95">
             {p.label}
           </Link>
         ))}

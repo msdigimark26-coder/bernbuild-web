@@ -17,14 +17,19 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
-        <p className={cn("mb-4 inline-block min-w-48", onDark ? "text-accent-soft" : "text-accent-strong")}>
-          <DimensionLine label={eyebrow} />
+        <p
+          className={cn(
+            "chip mb-5 border",
+            onDark ? "border-white/15 bg-white/5 text-accent-soft" : "border-accent/25 bg-accent/8 text-accent-strong",
+          )}
+        >
+          <DimensionLine label={eyebrow} className="min-w-40" />
         </p>
       )}
-      <h2 className="text-h2 font-bold text-balance">{title}</h2>
-      {description && <p className={cn("mt-4 text-lg", onDark ? "text-white/80" : "text-muted")}>{description}</p>}
+      <h2 className="text-h2 font-extrabold text-balance">{title}</h2>
+      {description && <p className={cn("mt-5 text-lg leading-relaxed text-pretty", onDark ? "text-white/80" : "text-muted")}>{description}</p>}
     </div>
   );
 }

@@ -54,6 +54,7 @@ export const en = {
     newBadge: "New",
     benefits: "Benefits",
     useCases: "Use cases",
+    backToTop: "Back to top",
   },
 
   disclaimers,

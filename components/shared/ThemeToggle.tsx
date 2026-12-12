@@ -30,7 +30,14 @@ export function ThemeToggle({
 
   const toggle = () => {
     const next: Theme = isDark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+    };
+    // Cross-fade the whole page between themes where the browser supports it.
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (doc.startViewTransition && !calm) doc.startViewTransition(apply);
+    else apply();
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {}
@@ -44,8 +51,8 @@ export function ThemeToggle({
       aria-label={isDark ? labels.toLight : labels.toDark}
       aria-pressed={theme === null ? undefined : isDark}
       className={cn(
-        "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-button border border-border text-foreground hover:bg-surface",
-        showLabel && "w-full justify-start px-3 font-medium",
+        "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border bg-background text-foreground transition-[transform,background-color] duration-200 hover:bg-surface active:scale-95 [&_svg]:transition-transform [&_svg]:duration-500 hover:[&_svg]:rotate-[20deg]",
+        showLabel && "w-full justify-start rounded-button px-4 font-medium",
         className,
       )}
     >

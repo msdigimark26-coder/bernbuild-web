@@ -7,9 +7,9 @@ import { fmtNodes } from "@/lib/rich";
 
 export function OfflineHighlight({ t, lang }: { t: Dictionary; lang: Locale }) {
   return (
-    <section aria-labelledby="offline-title" className="border-t border-white/20 bg-primary py-14 text-white sm:py-16">
-      <Container>
-        <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent-soft">
+    <section aria-labelledby="offline-title" className="bg-hero relative overflow-hidden border-t border-white/15 py-16 text-white sm:py-20">
+      <Container className="relative">
+        <p className="chip border border-white/15 bg-white/5 uppercase tracking-wider text-accent-soft">
           <WifiOff aria-hidden className="size-5" />
           {t.offline.eyebrow}
         </p>

@@ -5,6 +5,7 @@ import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import type { Dictionary } from "@/dictionaries";
 import { mobileNav, primaryNav } from "@/data/navigation";
 import type { Locale } from "@/lib/i18n";
+import { HeaderShell } from "./HeaderShell";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
@@ -12,7 +13,7 @@ import { NavLinks } from "./NavLinks";
 export function Navbar({ lang, t }: { lang: Locale; t: Dictionary }) {
   const theme = { toDark: t.nav.themeToDark, toLight: t.nav.themeToLight, dark: t.nav.themeDark, light: t.nav.themeLight };
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <HeaderShell>
       <Container className="flex h-18 items-center justify-between gap-3">
         <div className="shrink-0">
           <Logo lang={lang} />
@@ -31,6 +32,6 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary }) {
           />
         </div>
       </Container>
-    </header>
+    </HeaderShell>
   );
 }

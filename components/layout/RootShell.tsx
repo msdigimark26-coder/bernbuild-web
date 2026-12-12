@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Analytics } from "@/components/shared/Analytics";
+import { BackToTop } from "@/components/shared/BackToTop";
+import { CopyGuard } from "@/components/shared/CopyGuard";
 import { FloatingPoweredBy } from "@/components/shared/FloatingPoweredBy";
 import { SplashScreen } from "@/components/shared/SplashScreen";
 import { getDictionary } from "@/dictionaries";
@@ -54,9 +56,11 @@ export function RootShell({ lang, children }: { lang: Locale; children: ReactNod
           {t.nav.skip}
         </a>
         <Navbar lang={lang} t={t} />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer lang={lang} t={t} />
         <FloatingPoweredBy label={t.poweredBy.badge} name={t.poweredBy.badgeName} opensLabel={t.common.opensNewTab} />
+        <BackToTop label={t.common.backToTop} />
+        <CopyGuard />
         <Analytics />
       </body>
     </html>

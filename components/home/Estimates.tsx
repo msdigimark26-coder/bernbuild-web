@@ -15,10 +15,10 @@ export function Estimates({ t }: { t: Dictionary }) {
         </Reveal>
         <Reveal delay={0.1}>
           <SectionHeading align="left" eyebrow={e.eyebrow} title={e.title} description={e.description} />
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-10 grid gap-3">
             {e.points.map((p) => (
-              <li key={p} className="flex items-center gap-3">
-                <Check aria-hidden className="size-5 shrink-0 text-brand" />
+              <li key={p} className="flex items-center gap-3 rounded-button border border-border bg-surface/60 px-4 py-3 font-medium">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-white"><Check aria-hidden className="size-4" /></span>
                 {p}
               </li>
             ))}

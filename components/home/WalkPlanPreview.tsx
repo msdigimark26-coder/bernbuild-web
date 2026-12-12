@@ -18,7 +18,7 @@ export function WalkPlanPreview({ t, lang }: { t: Dictionary; lang: Locale }) {
           <SectionHeading align="left" onDark eyebrow={walkPlan.fullName} title={w.tagline} description={w.description} />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {w.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-sm">
+              <li key={item} className="flex items-start gap-2.5 rounded-button border border-white/10 bg-white/[0.04] px-3.5 py-3 text-sm">
                 <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-soft" />
                 {item}
               </li>

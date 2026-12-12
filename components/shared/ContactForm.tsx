@@ -1,6 +1,6 @@
 "use client";
 
-import { Send } from "lucide-react";
+import { CircleCheck, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -22,7 +22,8 @@ const fields: { name: keyof ContactInput; type?: string; autoComplete?: string; 
 ];
 
 // Dark-card styling for the form fields.
-const darkField = "rounded-2xl border-white/15 bg-black/25 px-5 text-white placeholder:text-white/55 aria-invalid:border-red-400";
+const darkField =
+  "rounded-2xl border-white/15 bg-black/25 px-5 text-white placeholder:text-white/55 hover:border-white/35 focus:border-accent-soft focus:shadow-[0_0_0_4px_rgb(240_120_50/0.25)] aria-invalid:border-red-400";
 
 export function ContactForm({ t, defaultSubject = "" }: { t: FormText; defaultSubject?: string }) {
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -98,13 +99,18 @@ export function ContactForm({ t, defaultSubject = "" }: { t: FormText; defaultSu
         <input id="_gotcha" name="_gotcha" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="sm:col-span-2">
-        <Button type="submit" variant="accent" size="lg" disabled={status.state === "sending"} className="min-h-14 w-full text-base">
+        <Button type="submit" variant="accent" size="lg" loading={status.state === "sending"} className="min-h-14 w-full text-base">
           {status.state === "sending" ? t.sending : t.send}
-          <Send aria-hidden className="size-5" />
+          {status.state !== "sending" && <Send aria-hidden className="size-5" />}
         </Button>
         <p className="mt-4 text-center text-[13px] text-white/70">{t.note}</p>
         <div aria-live="polite" className="mt-4">
-          {status.state === "success" && <p className="rounded-2xl bg-white/10 p-4 text-center font-medium text-white">{t.success}</p>}
+          {status.state === "success" && (
+            <p className="flex items-center justify-center gap-2.5 rounded-2xl border border-mint/40 bg-mint/10 p-4 text-center font-medium text-white">
+              <CircleCheck aria-hidden className="size-5 shrink-0 text-mint" />
+              {t.success}
+            </p>
+          )}
           {status.state === "error" && (
             <p className="rounded-2xl border border-red-300/60 p-4 text-sm text-white">
               {fmtNodes(t.error, {

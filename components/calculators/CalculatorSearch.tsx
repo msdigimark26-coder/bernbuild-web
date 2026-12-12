@@ -43,18 +43,21 @@ export function CalculatorSearch({ t, english }: { t: Dictionary["calculators"];
 
   return (
     <div>
-      <div className="relative max-w-md">
+      <div className="relative max-w-xl">
         <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
-        <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.placeholder} aria-label={t.searchLabel} className="pl-12" />
+        <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.placeholder} aria-label={t.searchLabel} className="min-h-14 rounded-full pl-12 shadow-card" />
       </div>
-      <div role="group" aria-label={t.filterLabel} className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label={t.filterLabel} className="mt-5 flex flex-wrap gap-2">
         {filters.map(([value, label]) => (
           <button
             key={value}
             type="button"
             aria-pressed={filter === value}
             onClick={() => setFilter(value)}
-            className={cn("min-h-11 rounded-button border px-4 text-sm font-medium", filter === value ? "border-primary bg-primary text-white" : "border-border bg-background hover:bg-primary-light")}
+            className={cn(
+              "min-h-11 rounded-full border px-4 text-sm font-medium transition-[transform,background-color,border-color,color,box-shadow] duration-200 active:scale-95",
+              filter === value ? "border-primary bg-primary text-white shadow-hover" : "border-border bg-background hover:border-brand/40 hover:bg-primary-light hover:text-brand",
+            )}
           >
             {label}
           </button>
@@ -75,11 +78,11 @@ export function CalculatorSearch({ t, english }: { t: Dictionary["calculators"];
               const items = civil.filter((c) => c.discipline === discipline);
               if (items.length === 0) return null;
               return (
-                <div key={discipline} className="rounded-card border border-border bg-background p-6 shadow-card">
+                <div key={discipline} className="card-lift rounded-card border border-border bg-background p-6 shadow-card">
                   <h3 className="text-[13px] font-semibold uppercase tracking-wider text-accent-strong">{t.disciplines[discipline]}</h3>
                   <ul className="mt-3 divide-y divide-border">
                     {items.map((c) => (
-                      <li key={c.name} className="py-2.5 font-medium">{t.civil[c.name] ?? c.name}</li>
+                      <li key={c.name} className="flex items-center gap-2.5 py-2.5 font-medium"><span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />{t.civil[c.name] ?? c.name}</li>
                     ))}
                   </ul>
                 </div>
@@ -102,7 +105,7 @@ export function CalculatorSearch({ t, english }: { t: Dictionary["calculators"];
           <p className="mt-1 text-muted">{t.comingSoonNote}</p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {planned.map((name) => (
-              <li key={name} className="flex items-center gap-3 rounded-card border border-dashed border-muted/50 bg-background p-4 font-medium">
+              <li key={name} className="flex items-center gap-3 rounded-card border border-dashed border-brand/30 bg-background p-4 font-medium transition-colors hover:border-brand/60">
                 <Clock aria-hidden className="size-5 shrink-0 text-accent-strong" />
                 {name}
               </li>

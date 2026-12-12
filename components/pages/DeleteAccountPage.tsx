@@ -14,7 +14,7 @@ import {
   type User,
 } from "firebase/auth";
 import { httpsCallable } from "firebase/functions";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Container } from "@/components/shared/Section";
 import type { Dictionary } from "@/dictionaries";
@@ -248,7 +248,7 @@ export function DeleteAccountPage({ lang, t }: { lang: Locale; t: Dictionary }) 
 
   return (
     <Container className="max-w-4xl py-12 sm:py-20">
-      <div className="rounded-card border border-border bg-surface p-6 sm:p-10">
+      <div className="bg-wash rounded-hero border border-border bg-surface p-6 shadow-card sm:p-10">
         <p className="text-sm font-semibold uppercase tracking-wider text-accent-strong">{d.heading}</p>
         <h1 className="mt-2 text-h1 font-bold">{d.heading}</h1>
         <p className="mt-4 max-w-2xl text-muted">{d.intro}</p>
@@ -262,7 +262,7 @@ export function DeleteAccountPage({ lang, t }: { lang: Locale; t: Dictionary }) 
           <section className="mt-8 rounded-card border border-border bg-background p-6" aria-live="polite">
             <h2 className="text-h3 font-bold text-brand">{d.completedTitle}</h2>
             <p className="mt-3 text-muted">{d.completedText}</p>
-            <Link href={localePath(lang, "/")} className="mt-6 inline-flex min-h-11 items-center rounded-button bg-primary px-5 py-2 text-sm font-semibold text-white">
+            <Link href={localePath(lang, "/")} className={buttonVariants({ className: "mt-6" })}>
               {d.homeLink}
             </Link>
           </section>
@@ -283,7 +283,7 @@ export function DeleteAccountPage({ lang, t }: { lang: Locale; t: Dictionary }) 
                     {d.password}
                     <Input id="delete-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
                   </label>
-                  <Button type="submit" size="lg" disabled={busy}>{d.emailSignIn}</Button>
+                  <Button type="submit" size="lg" loading={busy}>{d.emailSignIn}</Button>
                 </form>
                 <div className="my-5 flex items-center gap-3 text-xs text-muted" aria-hidden="true">
                   <span className="h-px flex-1 bg-border" /> Google <span className="h-px flex-1 bg-border" />
@@ -302,14 +302,14 @@ export function DeleteAccountPage({ lang, t }: { lang: Locale; t: Dictionary }) 
                     <h2 className="text-h3 font-bold">{d.reauthTitle}</h2>
                     <p className="mt-2 text-sm text-muted">{d.reauthIntro}</p>
                     {user.providerData.some((provider) => provider.providerId === "google.com") ? (
-                      <Button type="button" className="mt-5" onClick={handleReauthentication} disabled={busy}>{d.reauthGoogle}</Button>
+                      <Button type="button" className="mt-5" onClick={handleReauthentication} loading={busy}>{d.reauthGoogle}</Button>
                     ) : (
                       <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
                         <label className="grid gap-2 text-sm font-medium" htmlFor="reauth-password">
                           {d.reauthPassword}
                           <Input id="reauth-password" type="password" autoComplete="current-password" value={reauthPassword} onChange={(event) => setReauthPassword(event.target.value)} />
                         </label>
-                        <Button type="button" onClick={handleReauthentication} disabled={busy}>{d.reauthButton}</Button>
+                        <Button type="button" onClick={handleReauthentication} loading={busy}>{d.reauthButton}</Button>
                       </div>
                     )}
                   </div>
@@ -331,7 +331,7 @@ export function DeleteAccountPage({ lang, t }: { lang: Locale; t: Dictionary }) 
                         <input type="checkbox" className="mt-1 size-5 accent-[var(--color-accent)]" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
                         <span>{d.confirmLabel}</span>
                       </label>
-                      <Button type="button" variant="accent" size="lg" className="mt-5" onClick={startDeletion} disabled={busy || !confirmed}>
+                      <Button type="button" variant="accent" size="lg" className="mt-5" onClick={startDeletion} loading={busy} disabled={!confirmed}>
                         {busy ? d.processing : d.deleteButton}
                       </Button>
                     </section>
@@ -356,7 +356,7 @@ export function DeleteAccountPage({ lang, t }: { lang: Locale; t: Dictionary }) 
                 {status === "in_progress" && (
                   <div className="mt-5">
                     <p className="text-sm text-muted">{d.recoveryIntro}</p>
-                    <Button type="button" variant="outline" className="mt-4" onClick={() => void finalizeDeletion()} disabled={busy}>{d.finalizeButton}</Button>
+                    <Button type="button" variant="outline" className="mt-4" onClick={() => void finalizeDeletion()} loading={busy}>{d.finalizeButton}</Button>
                   </div>
                 )}
               </section>
@@ -366,7 +366,7 @@ export function DeleteAccountPage({ lang, t }: { lang: Locale; t: Dictionary }) 
               <section className="mt-8 rounded-card border border-border bg-background p-5">
                 <h2 className="text-h3 font-bold">{d.recoveryTitle}</h2>
                 <p className="mt-2 text-sm text-muted">{d.recoveryAvailable}</p>
-                <Button type="button" className="mt-4" onClick={() => void checkStatus(recovery)} disabled={busy}>{d.recoveryButton}</Button>
+                <Button type="button" className="mt-4" onClick={() => void checkStatus(recovery)} loading={busy}>{d.recoveryButton}</Button>
               </section>
             )}
 

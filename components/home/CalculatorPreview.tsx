@@ -15,18 +15,18 @@ export function CalculatorPreview({ t, lang }: { t: Dictionary; lang: Locale }) 
   return (
     <Section>
       <SectionHeading eyebrow={t.home.calculators.eyebrow} title={t.home.calculators.title} description={c.expansionNote} />
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map(({ label, icon: Icon }) => (
-          <li key={label} className="flex items-center gap-4 rounded-card border border-border p-5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-button bg-primary text-white">
+          <li key={label} className="card-lift group flex items-center gap-4 rounded-card border border-border bg-background p-5 shadow-card">
+            <span className="icon-tile size-12 shrink-0 transition-transform duration-300 group-hover:scale-110">
               <Icon aria-hidden className="size-5" />
             </span>
-            <span className="font-semibold">{label}</span>
+            <span className="text-lg font-semibold">{label}</span>
           </li>
         ))}
       </ul>
-      <div className="mt-10 text-center">
-        <Button asChild variant="outline">
+      <div className="mt-12 text-center">
+        <Button asChild variant="outline" size="lg">
           <Link href={localePath(lang, "/calculators")}>
             {t.home.calculators.viewAll} <ArrowRight aria-hidden />
           </Link>
