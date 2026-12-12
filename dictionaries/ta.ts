@@ -940,6 +940,7 @@ export const ta: Dictionary = {
     },
     contentRights: {
       metaTitle: "உள்ளடக்க உரிமைகள் கொள்கை | BernBuild",
+      updated: "12 டிசம்பர் 2026",
       metaDescription: "BernBuild உள்ளடக்கம் மற்றும் உங்கள் உள்ளடக்கத்தின் உரிமை, அனுமதிக்கப்பட்ட பயன்பாடு மற்றும் இந்தியச் சட்டத்தின் கீழ் பதிப்புரிமைப் புகார்கள்.",
       title: "உள்ளடக்க உரிமைகள் கொள்கை",
       intro:
