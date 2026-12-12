@@ -571,6 +571,7 @@ export const en = {
     privacy: "Privacy Policy",
     terms: "Terms & Conditions",
     contentRights: "Content Rights",
+    deleteAccount: "Delete Account",
   },
 
   legal: {
@@ -688,7 +689,7 @@ export const en = {
           heading: "Account deletion",
           blocks: [
             {
-              p: "You can start deletion in the app at Settings → Account & Profile → Delete Account, or use the [public account deletion portal](https://bernbuild-web.msdigimark26.workers.dev/delete-account). The flow requires authentication and reauthentication where applicable. The deletion process removes the Firebase Authentication account and cleans up associated eligible Firestore project data and Firebase Storage objects. Requests may be paused when an ownership transfer or administrative/legal review is required; information subject to that review is not promised to be deleted immediately.",
+              p: "You can start deletion in the app at Settings → Account & Profile → Delete Account, or use the [public account deletion portal](/delete-account). The flow requires authentication and reauthentication where applicable. The deletion process removes the Firebase Authentication account and cleans up associated eligible Firestore project data and Firebase Storage objects. Requests may be paused when an ownership transfer or administrative/legal review is required; information subject to that review is not promised to be deleted immediately.",
             },
             {
               p: "Account deletion does not remotely erase local data on your device and does not automatically delete personal Google Drive backups. Some billing and purchase, entitlement, security/audit and support records may be retained or anonymized where needed for legal, security or operational purposes. Formspree support and bug-report submissions are handled separately and are not automatically deleted through BernBuild account deletion.",
